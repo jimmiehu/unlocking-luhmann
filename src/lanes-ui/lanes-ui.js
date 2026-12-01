@@ -1,7 +1,7 @@
-/* Lanes UI 1.21, the design system of this page by Simon Höher. Copy for this repository, with the page kinds it does not use and the code comments removed. MIT licence, see LICENSE. */
+/* Lanes UI 1.22, the design system of this page by Simon Höher. Copy for this repository, with the page kinds it does not use and the code comments removed. MIT licence, see LICENSE. */
 (function (G) {
   'use strict';
-  var VERSION = '1.21';
+  var VERSION = '1.22';
   var SVGNS = 'http://www.w3.org/2000/svg';
 
   
@@ -1121,11 +1121,46 @@
 
 (function (LN) {
   'use strict';
-  var h = LN.h, ui = LN.ui;
+  var h = LN.h, ui = LN.ui, n = 0;
   ui.hint = function (o) {
-    return h('details', { class: 'ln-hint' + (o.cls ? ' ' + o.cls : '') }, [
-      h('summary', {}, [h('span', { class: 'q', 'aria-hidden': 'true', text: '?' }), h('span', { text: o.t })]),
-      h('div', { class: 'body' }, o.body || [])]);
+    var id = 'ln-hint-' + (++n);
+    var pop = h('div', { class: 'pop', id: id, role: 'dialog', 'aria-label': o.label || o.t }, o.body || []);
+    var tr = h('button', { type: 'button', class: 'tr', 'aria-expanded': 'false', 'aria-controls': id },
+      [h('span', { text: o.t }), h('span', { class: 'q', 'aria-hidden': 'true', text: '?' })]);
+    var el = h('span', { class: 'ln-hint' + (o.cls ? ' ' + o.cls : '') }, [tr, pop]);
+    function place() {
+      pop.style.left = '0px';
+      var r = pop.getBoundingClientRect(), vw = document.documentElement.clientWidth, shift = Math.max(0, r.right - (vw - 16));
+      if (r.left - shift < 16) shift = r.left - 16;
+      pop.style.left = (-shift) + 'px';
+    }
+    function outside(e) { if (!el.contains(e.target)) set(false); }
+    function esc(e) { if (e.key === 'Escape') { e.stopPropagation(); set(false); tr.focus(); } }
+    
+    var lifted = [];
+    function lift(on) {
+      lifted.forEach(function (x) { x[0].style.zIndex = x[1]; x[0].style.position = x[2]; });
+      lifted = [];
+      if (!on) return;
+      for (var p = el.parentElement; p && p !== document.body; p = p.parentElement) {
+        var c = getComputedStyle(p);
+        if (c.transform !== 'none' || c.filter !== 'none' || parseFloat(c.opacity) < 1 || c.isolation === 'isolate' || /transform|opacity/.test(c.willChange)) {
+          lifted.push([p, p.style.zIndex, p.style.position]);
+          if (c.position === 'static') p.style.position = 'relative';
+          p.style.zIndex = '30';
+        }
+      }
+    }
+    function set(open) {
+      lift(open);
+      el.classList.toggle('open', open);
+      tr.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) { place(); document.addEventListener('pointerdown', outside, true); document.addEventListener('keydown', esc, true); }
+      else { document.removeEventListener('pointerdown', outside, true); document.removeEventListener('keydown', esc, true); }
+    }
+    tr.addEventListener('click', function (e) { e.stopPropagation(); set(!el.classList.contains('open')); });
+    el.lnOpen = set;
+    return el;
   };
 })(window.LN);
 

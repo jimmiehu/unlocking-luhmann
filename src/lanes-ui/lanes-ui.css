@@ -1,4 +1,4 @@
-/* Lanes UI 1.21, the design system of this page by Simon Höher. Copy for this repository, with the page kinds it does not use and the code comments removed. MIT licence, see LICENSE. */
+/* Lanes UI 1.22, the design system of this page by Simon Höher. Copy for this repository, with the page kinds it does not use and the code comments removed. MIT licence, see LICENSE. */
 @font-face {
   font-family: "Unbounded";
   src: url("fonts/unbounded.woff2") format("woff2");
@@ -1315,14 +1315,18 @@ html.ln-sheet-open, html.ln-sheet-open body { overflow: hidden; }
 .ln-lead .ln-v a:hover { text-decoration-color: var(--ln-ink); }
 
 .ln-graph .ctl button.clear { margin-top: 6px; font-size: 18px; }
-.ln-hint { display: block; max-width: 100%; }
-.ln-hint > summary { list-style: none; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font: 500 var(--ln-fs-small)/1.4 var(--ln-text); color: var(--ln-mute); border-radius: var(--ln-r); }
-.ln-hint > summary::-webkit-details-marker { display: none; }
-.ln-hint > summary .q { display: inline-grid; place-items: center; width: 16px; height: 16px; border: var(--ln-hair) solid var(--ln-line-2); border-radius: 50%; font: 600 10px/1 var(--ln-text); color: var(--ln-ink-2); transition: border-color var(--ln-fast) var(--ln-ease), color var(--ln-fast) var(--ln-ease); }
-.ln-hint > summary:hover, .ln-hint[open] > summary { color: var(--ln-ink-2); }
-.ln-hint > summary:hover .q, .ln-hint[open] > summary .q { color: var(--ln-ink); border-color: var(--ln-ink-2); }
-.ln-hint > summary:focus-visible { outline: 2px solid var(--ln-you); outline-offset: 2px; }
-.ln-hint > .body { margin-top: var(--ln-2); padding: var(--ln-3) var(--ln-4); max-width: 64ch; border: var(--ln-hair) solid var(--ln-line); border-radius: var(--ln-r-2); background: var(--ln-surface); font: 400 var(--ln-fs-small)/1.55 var(--ln-text); color: var(--ln-ink-2); display: flex; flex-direction: column; gap: var(--ln-2); }
-.ln-hint > .body p { margin: 0; }
-.ln-hint > .body blockquote { margin: 0; padding-left: var(--ln-3); border-left: 2px solid var(--ln-line-2); font-style: italic; color: var(--ln-ink); }
-.ln-hint > .body .src { color: var(--ln-mute); }
+.ln-hint { position: relative; display: inline; }
+.ln-hint > .tr { appearance: none; margin: 0; padding: 0; border: 0; background: none; font: inherit; color: var(--ln-ink-2); cursor: pointer; text-decoration: underline dotted; text-decoration-thickness: 1.5px; text-underline-offset: 4px; text-decoration-color: var(--ln-line-2); border-radius: 3px; transition: color var(--ln-fast) var(--ln-ease), text-decoration-color var(--ln-fast) var(--ln-ease); }
+.ln-hint > .tr .q { display: inline-grid; place-items: center; width: 15px; height: 15px; margin-left: 5px; vertical-align: 1px; border: var(--ln-hair) solid var(--ln-line-2); border-radius: 50%; font: 600 9.5px/1 var(--ln-text); color: var(--ln-ink-2); text-decoration: none; transition: background var(--ln-fast) var(--ln-ease), border-color var(--ln-fast) var(--ln-ease), color var(--ln-fast) var(--ln-ease); }
+.ln-hint > .tr:hover, .ln-hint.open > .tr { color: var(--ln-ink); text-decoration-color: var(--ln-ink-2); }
+.ln-hint > .tr:hover .q, .ln-hint.open > .tr .q { background: var(--ln-you); border-color: var(--ln-you); color: var(--ln-on-you); }
+.ln-hint > .tr:focus-visible { outline: 2px solid var(--ln-you); outline-offset: 3px; }
+.ln-hint > .pop { position: absolute; z-index: 30; top: calc(100% + 12px); left: 0; display: block; width: min(400px, calc(100vw - 32px)); padding: var(--ln-5) var(--ln-5) var(--ln-4); background: var(--ln-surface); border: var(--ln-hair) solid var(--ln-line); border-radius: var(--ln-r-2); box-shadow: 0 14px 40px rgba(0, 0, 0, .16), 0 2px 8px rgba(0, 0, 0, .06); text-align: left; white-space: normal; letter-spacing: normal; text-transform: none; font: 400 var(--ln-fs-small)/1.55 var(--ln-text); color: var(--ln-ink-2); opacity: 0; transform: translateY(-4px); visibility: hidden; pointer-events: none; transition: opacity 160ms var(--ln-ease), transform 160ms var(--ln-ease), visibility 0s linear 160ms; }
+.ln-hint.open > .pop { opacity: 1; transform: none; visibility: visible; pointer-events: auto; transition: opacity 160ms var(--ln-ease), transform 160ms var(--ln-ease); }
+.ln-hint .pop .eye { margin: 0 0 var(--ln-3); font: 500 var(--ln-fs-label)/20px var(--ln-text); color: var(--ln-mute); }
+.ln-hint .pop blockquote { margin: 0; font-style: italic; }
+.ln-hint .pop blockquote.big { position: relative; padding-top: 22px; font: italic 400 17px/1.5 var(--ln-text); color: var(--ln-ink); }
+.ln-hint .pop blockquote.big::before { content: "\201C"; position: absolute; top: -6px; left: -1px; font: var(--ln-display-w) 40px/1 var(--ln-display); color: var(--ln-you); opacity: .7; }
+.ln-hint .pop blockquote + blockquote { margin-top: var(--ln-3); }
+.ln-hint .pop .src { margin: var(--ln-4) 0 0; padding-top: var(--ln-3); border-top: var(--ln-hair) solid var(--ln-line); font: 400 var(--ln-fs-label)/18px var(--ln-text); color: var(--ln-mute); }
+@media (prefers-reduced-motion: reduce) { .ln-hint > .pop, .ln-hint.open > .pop { transition: none; } }

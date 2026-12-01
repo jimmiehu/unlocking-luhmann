@@ -285,12 +285,11 @@ __DATA__
     'Luhmann’s theory eludes a linear logic: he himself once defined the theory as a type of labyrinth in which one sooner or later finds oneself back at the beginning or somewhere in the middle.',
     'we have persisted with the idea of ways of reading because they offer an additional point of orientation to the reader approaching Luhmann’s theory for the first time.'];
   function waysHint() {
-    return ui.hint({ t: 'Why ways of reading?', body: [
-      h('p', { text: 'The authors suggest seven ways through the 65 entries. On page 21 of the book, they explain why.' }),
-      h('blockquote', { text: WAYS_QUOTES[0] }),
+    return ui.hint({ t: 'seven ways of reading', label: 'Why the book suggests ways of reading', body: [
+      h('p', { class: 'eye', text: 'Why the book suggests ways of reading' }),
+      h('blockquote', { class: 'big', text: WAYS_QUOTES[0] }),
       h('blockquote', { text: '… ' + WAYS_QUOTES[1] }),
-      h('p', { class: 'src', text: 'Claudio Baraldi, Giancarlo Corsi and Elena Esposito, Unlocking Luhmann, page 21' }),
-      h('p', { text: 'When you choose a way, the network numbers its concepts in the order the book gives.' })] });
+      h('p', { class: 'src', text: 'Claudio Baraldi, Giancarlo Corsi and Elena Esposito, Unlocking Luhmann, page 21' })] });
   }
   function pathTabs(A) {
     var d = A.data, S = A.S, on = S.path ? 'p' + S.path : 'all';
@@ -301,8 +300,7 @@ __DATA__
       : ui.select({ label: 'All links or one way of reading', value: on, onPick: pick,
           options: [{ k: 'all', t: 'All links' }].concat(d.paths.map(function (q) { return { k: 'p' + q.n, t: q.n + '. ' + (WAY_NAME[q.n] || 'Way ' + q.n) }; })) });
     return h('div', { class: 'ln-stack' }, [
-      h('div', { class: 'ln-label', text: 'Show all links, or one of the book’s seven ways of reading.' }),
-      waysHint(),
+      h('div', { class: 'ln-label' }, ['Show all links, or one of the book’s ', waysHint(), '.']),
       choose,
       S.path ? h('div', { class: 'ln-label', text: WAY_NAME[S.path] + ' is way of reading ' + S.path + '. It opens ' + word(seqOf(d, S.path).length) + ' concepts in the order the book lists them.' }) : null]);
   }
@@ -405,8 +403,13 @@ __DATA__
     ok('the footer band is on the page', !!A.wrap.querySelector('.ln-footband'));
     ok('the book name in the lead is a link', !!A.wrap.querySelector('.ln-lead .ln-v a[href*="bielefeld-university-press"]'));
     var bookIntro = (d.ways.intro || []).map(plain).join(' ');
-    var hint = A.wrap.querySelector('.ln-hint');
+    var hint = A.wrap.querySelector('.ln-label .ln-hint');
     ok('the ways of reading have a hint with the book’s own words', !!hint && WAYS_QUOTES.every(function (q) { return bookIntro.indexOf(q) >= 0; }) && hint.querySelectorAll('blockquote').length === 2);
+    var trg = hint && hint.querySelector('.tr');
+    if (trg) trg.click();
+    var opened = !!hint && hint.classList.contains('open') && trg.getAttribute('aria-expanded') === 'true';
+    if (trg) trg.click();
+    ok('the hint opens and closes with a click', opened && !hint.classList.contains('open'));
     ok('the network has no clear button while no entry is open', !A.wrap.querySelector('.ln-graph .ctl .clear'));
     A.S.sel = 'luhmann-meaning'; LN.render(false, true);
     var clr = A.wrap.querySelector('.ln-graph .ctl .clear');
