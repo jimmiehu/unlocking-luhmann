@@ -218,7 +218,6 @@ __DATA__
         [h('h2', { text: 'About the book' }),
           h('p', { text: 'This page shows the text of the book. For more about the book, its authors and the print edition, go to the publisher’s page.' }),
           h('p', { class: 'book-link' }, h('a', { href: PUBLISHER, text: 'Unlocking Luhmann at Bielefeld University Press' })),
-          h('p', { class: 'gap' }, h('a', { href: PDF, text: 'Download the full book as a free PDF' })),
           h('div', { class: 'gap' }, ui.kv([
             ['Authors', 'Claudio Baraldi, Giancarlo Corsi and Elena Esposito'],
             ['Title', h('em', { text: 'Unlocking Luhmann: A Keyword Introduction to Systems Theory' })],
@@ -392,7 +391,7 @@ __DATA__
     ok('the book name in the lead is a link', !!A.wrap.querySelector('.ln-lead .ln-v a[href*="bielefeld-university-press"]'));
     ok('the footer links to the code on GitHub', !!A.wrap.querySelector('.ln-footband a[href="' + REPO + '"]'));
     var fb = A.wrap.querySelector('.ln-footband');
-    ok('the footer points to the publisher’s page with the book’s data', !!fb && !!fb.querySelector('a[href="' + PUBLISHER + '"]') && fb.textContent.indexOf('978-3-8376-5674-9') >= 0 && fb.textContent.indexOf('978-3-8394-5674-3') >= 0 && !!fb.querySelector('a[href="' + PDF + '"]'));
+    ok('the footer points to the publisher’s page with the book’s data', !!fb && !!fb.querySelector('a[href="' + PUBLISHER + '"]') && fb.textContent.indexOf('978-3-8376-5674-9') >= 0 && fb.textContent.indexOf('978-3-8394-5674-3') >= 0 && !fb.querySelector('a[href="' + PDF + '"]'));
     var outs = Array.prototype.filter.call(document.querySelectorAll('a[href]'), isOutside);
     ok('links to other sites open in a new tab', outs.length >= 5 && outs.every(function (a) { return a.target === '_blank' && /noopener/.test(a.rel); }), outs.length + ' links');
     ok('the page asks Dark Reader and Brave night mode to stay off', !!document.querySelector('meta[name="darkreader-lock"]'));
