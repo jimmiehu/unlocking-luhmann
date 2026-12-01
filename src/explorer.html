@@ -279,6 +279,19 @@ __DATA__
     var t = tb ? tb.querySelectorAll('.ln-tab') : [];
     return t.length > 1 && t[t.length - 1].offsetTop > t[0].offsetTop + 2;
   }
+  /* Why the ways exist (1 Dec 2026): two sentences from the book, word for word (printed page 21), with the
+     page's own words around them. The self-test checks that both quotes match the book's text. */
+  var WAYS_QUOTES = [
+    'Luhmann’s theory eludes a linear logic: he himself once defined the theory as a type of labyrinth in which one sooner or later finds oneself back at the beginning or somewhere in the middle.',
+    'we have persisted with the idea of ways of reading because they offer an additional point of orientation to the reader approaching Luhmann’s theory for the first time.'];
+  function waysHint() {
+    return ui.hint({ t: 'Why ways of reading?', body: [
+      h('p', { text: 'The authors suggest seven ways through the 65 entries. On page 21 of the book, they explain why.' }),
+      h('blockquote', { text: WAYS_QUOTES[0] }),
+      h('blockquote', { text: '… ' + WAYS_QUOTES[1] }),
+      h('p', { class: 'src', text: 'Claudio Baraldi, Giancarlo Corsi and Elena Esposito, Unlocking Luhmann, page 21' }),
+      h('p', { text: 'When you choose a way, the network numbers its concepts in the order the book gives.' })] });
+  }
   function pathTabs(A) {
     var d = A.data, S = A.S, on = S.path ? 'p' + S.path : 'all';
     var pick = function (k) { setPath(A, k === 'all' ? null : +k.slice(1)); };
@@ -289,6 +302,7 @@ __DATA__
           options: [{ k: 'all', t: 'All links' }].concat(d.paths.map(function (q) { return { k: 'p' + q.n, t: q.n + '. ' + (WAY_NAME[q.n] || 'Way ' + q.n) }; })) });
     return h('div', { class: 'ln-stack' }, [
       h('div', { class: 'ln-label', text: 'Show all links, or one of the book’s seven ways of reading.' }),
+      waysHint(),
       choose,
       S.path ? h('div', { class: 'ln-label', text: WAY_NAME[S.path] + ' is way of reading ' + S.path + '. It opens ' + word(seqOf(d, S.path).length) + ' concepts in the order the book lists them.' }) : null]);
   }
@@ -302,7 +316,8 @@ __DATA__
       onPick: function (k) { go(A, k); }, tip: function (k) { return m.idx[k]._first; },
       h: wide ? 'min(820px, max(440px, calc(100vh - 230px)))' : 'min(640px, max(360px, 60vh))', hubs: 14,
       label: 'The network of the book’s 65 entries. Choose a concept to read its entry.',
-      words: { zoomIn: 'Zoom in', zoomOut: 'Zoom out', fit: 'Show the whole network' },
+      words: { zoomIn: 'Zoom in', zoomOut: 'Zoom out', fit: 'Show the whole network', clear: 'Close the open entry' },
+      onClear: function () { close(A); },
       legend: S.path ? [{ k: 'seq', t: 'The numbers and arrows show the order of the way of reading' }, { k: 'size', t: 'A bigger dot means more entries point to the concept' }]
         : S.sel ? [{ k: 'out', t: 'A solid line with an arrow leads from the open entry to each concept its text points to' }, { k: 'in', t: 'A dashed line leads to the open entry from each concept whose entry points to it' }, { k: 'size', t: 'A bigger dot means more entries point to the concept' }]
         : [{ k: 'size', t: 'A bigger dot means more entries point to the concept' }]
@@ -389,6 +404,15 @@ __DATA__
     A.S.sel = null; A.S.path = null; LN.render(false, true); LN.sheet(null);
     ok('the footer band is on the page', !!A.wrap.querySelector('.ln-footband'));
     ok('the book name in the lead is a link', !!A.wrap.querySelector('.ln-lead .ln-v a[href*="bielefeld-university-press"]'));
+    var bookIntro = (d.ways.intro || []).map(plain).join(' ');
+    var hint = A.wrap.querySelector('.ln-hint');
+    ok('the ways of reading have a hint with the book’s own words', !!hint && WAYS_QUOTES.every(function (q) { return bookIntro.indexOf(q) >= 0; }) && hint.querySelectorAll('blockquote').length === 2);
+    ok('the network has no clear button while no entry is open', !A.wrap.querySelector('.ln-graph .ctl .clear'));
+    A.S.sel = 'luhmann-meaning'; LN.render(false, true);
+    var clr = A.wrap.querySelector('.ln-graph .ctl .clear');
+    if (clr) clr.click();
+    ok('the clear button closes the open entry', !!clr && A.S.sel === null);
+    LN.sheet(null);
     ok('the footer links to the code on GitHub', !!A.wrap.querySelector('.ln-footband a[href="' + REPO + '"]'));
     var fb = A.wrap.querySelector('.ln-footband');
     ok('the footer points to the publisher’s page with the book’s data', !!fb && !!fb.querySelector('a[href="' + PUBLISHER + '"]') && fb.textContent.indexOf('978-3-8376-5674-9') >= 0 && fb.textContent.indexOf('978-3-8394-5674-3') >= 0 && !fb.querySelector('a[href="' + PDF + '"]'));

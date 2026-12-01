@@ -1,7 +1,7 @@
-/* Lanes UI 1.20, the design system of this page by Simon Höher. Copy for this repository, with the page kinds it does not use and the code comments removed. MIT licence, see LICENSE. */
+/* Lanes UI 1.21, the design system of this page by Simon Höher. Copy for this repository, with the page kinds it does not use and the code comments removed. MIT licence, see LICENSE. */
 (function (G) {
   'use strict';
-  var VERSION = '1.20';
+  var VERSION = '1.21';
   var SVGNS = 'http://www.w3.org/2000/svg';
 
   
@@ -900,7 +900,8 @@
     var ctl = h('div', { class: 'ctl' }, [
       h('button', { type: 'button', 'aria-label': words.zoomIn || 'Zoom in', title: words.zoomIn || 'Zoom in', text: '+', onclick: function (e) { e.stopPropagation(); zoomBy(1.4); } }),
       h('button', { type: 'button', 'aria-label': words.zoomOut || 'Zoom out', title: words.zoomOut || 'Zoom out', text: '−', onclick: function (e) { e.stopPropagation(); zoomBy(1 / 1.4); } }),
-      h('button', { type: 'button', class: 'fit', 'aria-label': words.fit || 'Show all', title: words.fit || 'Show all', text: words.fitShort || '⤢', onclick: function (e) { e.stopPropagation(); M.s = 1; M.tx = 0; M.ty = 0; place(); } })]);
+      h('button', { type: 'button', class: 'fit', 'aria-label': words.fit || 'Show all', title: words.fit || 'Show all', text: words.fitShort || '⤢', onclick: function (e) { e.stopPropagation(); M.s = 1; M.tx = 0; M.ty = 0; place(); } }),
+      o.sel && o.onClear ? h('button', { type: 'button', class: 'clear', 'aria-label': words.clear || 'Clear the selection', title: words.clear || 'Clear the selection', text: '×', onclick: function (e) { e.stopPropagation(); o.onClear(); } }) : null]);
     var field = h('div', { class: 'field', role: 'group', 'aria-label': o.label || 'Network', style: o.h ? { '--h': o.h } : null }, [svg, tipEl, ctl]);
 
     function P(k) { var u = M.pos[k] || [0, 0]; return [W / 2 + u[0] * (W / 2 - PX) * M.s + M.tx, H / 2 + u[1] * (H / 2 - PY) * M.s + M.ty]; }
@@ -991,19 +992,20 @@
     }
 
     
-    var ptrs = {}, last = null, pinch = null;
+    var ptrs = {}, last = null, pinch = null, tap = null;
     field.addEventListener('pointerdown', function (e) {
       if (e.target.closest && (e.target.closest('.n') || e.target.closest('.ctl'))) return;
       ptrs[e.pointerId] = [e.clientX, e.clientY];
       if (field.setPointerCapture) field.setPointerCapture(e.pointerId);
       var ks = Object.keys(ptrs);
-      if (ks.length === 1) last = [e.clientX, e.clientY];
+      if (ks.length === 1) { last = [e.clientX, e.clientY]; tap = [e.clientX, e.clientY]; } else tap = null;
       if (ks.length === 2) { var a = ptrs[ks[0]], b = ptrs[ks[1]]; pinch = Math.hypot(a[0] - b[0], a[1] - b[1]); }
       field.classList.add('drag');
     });
     field.addEventListener('pointermove', function (e) {
       if (!ptrs[e.pointerId]) return;
       ptrs[e.pointerId] = [e.clientX, e.clientY];
+      if (tap && Math.hypot(e.clientX - tap[0], e.clientY - tap[1]) > 5) tap = null;
       var ks = Object.keys(ptrs);
       if (ks.length === 2 && pinch) {
         var a = ptrs[ks[0]], b = ptrs[ks[1]], d = Math.hypot(a[0] - b[0], a[1] - b[1]), r = field.getBoundingClientRect();
@@ -1011,7 +1013,12 @@
       }
       if (last) { M.tx += e.clientX - last[0]; M.ty += e.clientY - last[1]; last = [e.clientX, e.clientY]; place(); }
     });
-    function up(e) { delete ptrs[e.pointerId]; if (Object.keys(ptrs).length < 2) pinch = null; if (!Object.keys(ptrs).length) { last = null; field.classList.remove('drag'); } }
+    function up(e) {
+      var was = !!ptrs[e.pointerId];
+      delete ptrs[e.pointerId]; if (Object.keys(ptrs).length < 2) pinch = null; if (!Object.keys(ptrs).length) { last = null; field.classList.remove('drag'); }
+      var t = was && tap && e.type === 'pointerup' && !Object.keys(ptrs).length; tap = null;
+      if (t && o.sel && o.onClear) o.onClear();   
+    }
     field.addEventListener('pointerup', up);
     field.addEventListener('pointercancel', up);
     field.addEventListener('wheel', function (e) {
@@ -1109,6 +1116,16 @@
       (o.options || []).map(function (x) { return h('option', { value: x.k, text: x.t }); }));
     if (o.value != null) sel.value = o.value;
     return h('label', { class: 'ln-select' }, sel);
+  };
+})(window.LN);
+
+(function (LN) {
+  'use strict';
+  var h = LN.h, ui = LN.ui;
+  ui.hint = function (o) {
+    return h('details', { class: 'ln-hint' + (o.cls ? ' ' + o.cls : '') }, [
+      h('summary', {}, [h('span', { class: 'q', 'aria-hidden': 'true', text: '?' }), h('span', { text: o.t })]),
+      h('div', { class: 'body' }, o.body || [])]);
   };
 })(window.LN);
 

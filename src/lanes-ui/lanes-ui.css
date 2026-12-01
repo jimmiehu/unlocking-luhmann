@@ -1,4 +1,4 @@
-/* Lanes UI 1.20, the design system of this page by Simon Höher. Copy for this repository, with the page kinds it does not use and the code comments removed. MIT licence, see LICENSE. */
+/* Lanes UI 1.21, the design system of this page by Simon Höher. Copy for this repository, with the page kinds it does not use and the code comments removed. MIT licence, see LICENSE. */
 @font-face {
   font-family: "Unbounded";
   src: url("fonts/unbounded.woff2") format("woff2");
@@ -1313,3 +1313,16 @@ html.ln-sheet-open, html.ln-sheet-open body { overflow: hidden; }
 
 .ln-lead .ln-v a { color: inherit; text-decoration-line: underline; text-decoration-style: dotted; text-decoration-thickness: 1.5px; text-decoration-color: var(--ln-ink-2); text-underline-offset: 5px; }
 .ln-lead .ln-v a:hover { text-decoration-color: var(--ln-ink); }
+
+.ln-graph .ctl button.clear { margin-top: 6px; font-size: 18px; }
+.ln-hint { display: block; max-width: 100%; }
+.ln-hint > summary { list-style: none; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font: 500 var(--ln-fs-small)/1.4 var(--ln-text); color: var(--ln-mute); border-radius: var(--ln-r); }
+.ln-hint > summary::-webkit-details-marker { display: none; }
+.ln-hint > summary .q { display: inline-grid; place-items: center; width: 16px; height: 16px; border: var(--ln-hair) solid var(--ln-line-2); border-radius: 50%; font: 600 10px/1 var(--ln-text); color: var(--ln-ink-2); transition: border-color var(--ln-fast) var(--ln-ease), color var(--ln-fast) var(--ln-ease); }
+.ln-hint > summary:hover, .ln-hint[open] > summary { color: var(--ln-ink-2); }
+.ln-hint > summary:hover .q, .ln-hint[open] > summary .q { color: var(--ln-ink); border-color: var(--ln-ink-2); }
+.ln-hint > summary:focus-visible { outline: 2px solid var(--ln-you); outline-offset: 2px; }
+.ln-hint > .body { margin-top: var(--ln-2); padding: var(--ln-3) var(--ln-4); max-width: 64ch; border: var(--ln-hair) solid var(--ln-line); border-radius: var(--ln-r-2); background: var(--ln-surface); font: 400 var(--ln-fs-small)/1.55 var(--ln-text); color: var(--ln-ink-2); display: flex; flex-direction: column; gap: var(--ln-2); }
+.ln-hint > .body p { margin: 0; }
+.ln-hint > .body blockquote { margin: 0; padding-left: var(--ln-3); border-left: 2px solid var(--ln-line-2); font-style: italic; color: var(--ln-ink); }
+.ln-hint > .body .src { color: var(--ln-mute); }
