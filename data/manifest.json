@@ -1,0 +1,2987 @@
+{
+ "about": "Index of the 65 entries of Unlocking Luhmann (Baraldi, Corsi and Esposito, 2021): terms, pages, authors, the book's cross-references and its seven ways of reading. build.py uses it to find each entry in the PDF.",
+ "entries": [
+  {
+   "slug": "luhmann-art-system",
+   "term_en": "Art System",
+   "term_de": "Kunstsystem",
+   "pdf_pages": "28-31",
+   "printed_pages": "27-30",
+   "author": "E.E.",
+   "reading_paths": [
+    5,
+    6
+   ],
+   "cross_refs": [
+    {
+     "as_written": "→Operation/Observation",
+     "target_slug": "luhmann-operation-observation"
+    },
+    {
+     "as_written": "→symbolically generalized medium",
+     "target_slug": "luhmann-symbolically-generalized-media"
+    },
+    {
+     "as_written": "→Differentiation of Society",
+     "target_slug": "luhmann-differentiation-of-society"
+    },
+    {
+     "as_written": "→Self-reference",
+     "target_slug": "luhmann-self-reference"
+    }
+   ]
+  },
+  {
+   "slug": "luhmann-asymmetrization",
+   "term_en": "Asymmetrization",
+   "term_de": "Asymmetrisierung",
+   "pdf_pages": "32-35",
+   "printed_pages": "31-33",
+   "author": "G.C.",
+   "reading_paths": [
+    2
+   ],
+   "cross_refs": [
+    {
+     "as_written": "→Meaning-constituting systems",
+     "target_slug": "luhmann-meaning"
+    },
+    {
+     "as_written": "→Self-Reference",
+     "target_slug": "luhmann-self-reference"
+    },
+    {
+     "as_written": "→Autopoiesis",
+     "target_slug": "luhmann-autopoiesis"
+    },
+    {
+     "as_written": "→meaning dimensions",
+     "target_slug": "luhmann-meaning-dimensions"
+    },
+    {
+     "as_written": "→System/Environment",
+     "target_slug": "luhmann-system-environment"
+    }
+   ]
+  },
+  {
+   "slug": "luhmann-attribution",
+   "term_en": "Attribution",
+   "term_de": "Zurechnung",
+   "pdf_pages": "36-37",
+   "printed_pages": "35-36",
+   "author": "C.B.",
+   "reading_paths": [
+    1
+   ],
+   "cross_refs": [
+    {
+     "as_written": "[→Meaning]",
+     "target_slug": "luhmann-meaning"
+    },
+    {
+     "as_written": "[→Operation/Observation]",
+     "target_slug": "luhmann-operation-observation"
+    },
+    {
+     "as_written": "[→Meaning Dimension]",
+     "target_slug": "luhmann-meaning-dimensions"
+    },
+    {
+     "as_written": "→complexity",
+     "target_slug": "luhmann-complexity"
+    },
+    {
+     "as_written": "[→Communication]",
+     "target_slug": "luhmann-communication"
+    },
+    {
+     "as_written": "→autopoiesis",
+     "target_slug": "luhmann-autopoiesis"
+    },
+    {
+     "as_written": "→self-reference",
+     "target_slug": "luhmann-self-reference"
+    },
+    {
+     "as_written": "→asymmetrization",
+     "target_slug": "luhmann-asymmetrization"
+    },
+    {
+     "as_written": "→double contingency",
+     "target_slug": "luhmann-double-contingency"
+    },
+    {
+     "as_written": "[→Functional Analysis]",
+     "target_slug": "luhmann-functional-analysis"
+    }
+   ]
+  },
+  {
+   "slug": "luhmann-autopoiesis",
+   "term_en": "Autopoiesis",
+   "term_de": "Autopoiesis",
+   "pdf_pages": "38-41",
+   "printed_pages": "37-40",
+   "author": "E.E.",
+   "reading_paths": [
+    2
+   ],
+   "cross_refs": [
+    {
+     "as_written": "→Operation/Observation",
+     "target_slug": "luhmann-operation-observation"
+    },
+    {
+     "as_written": "→social system",
+     "target_slug": "luhmann-social-system"
+    },
+    {
+     "as_written": "→psychic systems",
+     "target_slug": "luhmann-psychic-systems"
+    },
+    {
+     "as_written": "→Self-Reference",
+     "target_slug": "luhmann-self-reference"
+    },
+    {
+     "as_written": "→Interpenetration and Structural Coupling",
+     "target_slug": "luhmann-interpenetration-and-structural-coupling"
+    },
+    {
+     "as_written": "→Differentiation of Society",
+     "target_slug": "luhmann-differentiation-of-society"
+    },
+    {
+     "as_written": "→codes",
+     "target_slug": "luhmann-code"
+    },
+    {
+     "as_written": "→System/Environment",
+     "target_slug": "luhmann-system-environment"
+    },
+    {
+     "as_written": "→Identity/Difference",
+     "target_slug": "luhmann-identity-difference"
+    },
+    {
+     "as_written": "→information",
+     "target_slug": "luhmann-information"
+    },
+    {
+     "as_written": "→Operation/Observation",
+     "target_slug": "luhmann-operation-observation"
+    },
+    {
+     "as_written": "→Constructivism",
+     "target_slug": "luhmann-constructivism"
+    },
+    {
+     "as_written": "→event character",
+     "target_slug": "luhmann-event"
+    },
+    {
+     "as_written": "→time",
+     "target_slug": "luhmann-time"
+    }
+   ]
+  },
+  {
+   "slug": "luhmann-code",
+   "term_en": "Code",
+   "term_de": "Code",
+   "pdf_pages": "42-45",
+   "printed_pages": "41-44",
+   "author": "E.E.",
+   "reading_paths": [
+    5,
+    6
+   ],
+   "cross_refs": [
+    {
+     "as_written": "→language",
+     "target_slug": "luhmann-language"
+    },
+    {
+     "as_written": "→Differentiation of Society",
+     "target_slug": "luhmann-differentiation-of-society"
+    },
+    {
+     "as_written": "→Identity/Difference",
+     "target_slug": "luhmann-identity-difference"
+    },
+    {
+     "as_written": "→Double Contingency",
+     "target_slug": "luhmann-double-contingency"
+    },
+    {
+     "as_written": "→information",
+     "target_slug": "luhmann-information"
+    },
+    {
+     "as_written": "→paradoxes",
+     "target_slug": "luhmann-paradox"
+    },
+    {
+     "as_written": "→Autopoiesis",
+     "target_slug": "luhmann-autopoiesis"
+    },
+    {
+     "as_written": "→Science",
+     "target_slug": "luhmann-scientific-system"
+    },
+    {
+     "as_written": "→Constructivism",
+     "target_slug": "luhmann-constructivism"
+    },
+    {
+     "as_written": "→programs",
+     "target_slug": "luhmann-program"
+    }
+   ]
+  },
+  {
+   "slug": "luhmann-communication",
+   "term_en": "Communication",
+   "term_de": "Kommunikation",
+   "pdf_pages": "46-49",
+   "printed_pages": "45-48",
+   "author": "C.B.",
+   "reading_paths": [
+    4,
+    6
+   ],
+   "cross_refs": [
+    {
+     "as_written": "→attribution",
+     "target_slug": "luhmann-attribution"
+    },
+    {
+     "as_written": "→processes",
+     "target_slug": "luhmann-process"
+    },
+    {
+     "as_written": "[→Interpenetration and Structural Coupling]",
+     "target_slug": "luhmann-interpenetration-and-structural-coupling"
+    },
+    {
+     "as_written": "→event",
+     "target_slug": "luhmann-event"
+    },
+    {
+     "as_written": "→social system",
+     "target_slug": "luhmann-social-system"
+    },
+    {
+     "as_written": "[→Autopoiesis]",
+     "target_slug": "luhmann-autopoiesis"
+    },
+    {
+     "as_written": "→psychic systems",
+     "target_slug": "luhmann-psychic-systems"
+    },
+    {
+     "as_written": "[→Operation/Observation]",
+     "target_slug": "luhmann-operation-observation"
+    },
+    {
+     "as_written": "[→Self-Reference]",
+     "target_slug": "luhmann-self-reference"
+    },
+    {
+     "as_written": "[→Medium/Form]",
+     "target_slug": "luhmann-medium-form"
+    },
+    {
+     "as_written": "→language",
+     "target_slug": "luhmann-language"
+    },
+    {
+     "as_written": "→Dissemination Media",
+     "target_slug": "luhmann-dissemination-media"
+    },
+    {
+     "as_written": "Mass Media",
+     "target_slug": "luhmann-mass-media"
+    },
+    {
+     "as_written": "→symbolically generalized media",
+     "target_slug": "luhmann-symbolically-generalized-media"
+    }
+   ]
+  },
+  {
+   "slug": "luhmann-complexity",
+   "term_en": "Complexity",
+   "term_de": "Komplexität",
+   "pdf_pages": "50-53",
+   "printed_pages": "49-52",
+   "author": "C.B.",
+   "reading_paths": [
+    1
+   ],
+   "cross_refs": [
+    {
+     "as_written": "[→System/Environment]",
+     "target_slug": "luhmann-system-environment"
+    },
+    {
+     "as_written": "→world",
+     "target_slug": "luhmann-world"
+    },
+    {
+     "as_written": "→autopoiesis",
+     "target_slug": "luhmann-autopoiesis"
+    },
+    {
+     "as_written": "→social systems",
+     "target_slug": "luhmann-social-system"
+    },
+    {
+     "as_written": "[→Time]",
+     "target_slug": "luhmann-time"
+    },
+    {
+     "as_written": "→meaning",
+     "target_slug": "luhmann-meaning"
+    },
+    {
+     "as_written": "[→Operation/Observation]",
+     "target_slug": "luhmann-operation-observation"
+    },
+    {
+     "as_written": "→structures",
+     "target_slug": "luhmann-structure"
+    },
+    {
+     "as_written": "→differentiation",
+     "target_slug": "luhmann-differentiation"
+    },
+    {
+     "as_written": "[→Differentiation of Society]",
+     "target_slug": "luhmann-differentiation-of-society"
+    }
+   ]
+  },
+  {
+   "slug": "luhmann-conflict",
+   "term_en": "Conflict",
+   "term_de": "Konflikt",
+   "pdf_pages": "54-57",
+   "printed_pages": "53-55",
+   "author": "G.C.",
+   "reading_paths": [
+    4
+   ],
+   "cross_refs": [
+    {
+     "as_written": "→evolution",
+     "target_slug": "luhmann-evolution"
+    },
+    {
+     "as_written": "[→Differentiation of Society]",
+     "target_slug": "luhmann-differentiation-of-society"
+    },
+    {
+     "as_written": "→negation",
+     "target_slug": "luhmann-negation"
+    },
+    {
+     "as_written": "→meaning",
+     "target_slug": "luhmann-meaning"
+    },
+    {
+     "as_written": "→language",
+     "target_slug": "luhmann-language"
+    },
+    {
+     "as_written": "→expectations",
+     "target_slug": "luhmann-expectations"
+    },
+    {
+     "as_written": "→double contingency",
+     "target_slug": "luhmann-double-contingency"
+    },
+    {
+     "as_written": "[→Operation/Observation]",
+     "target_slug": "luhmann-operation-observation"
+    }
+   ]
+  },
+  {
+   "slug": "luhmann-constructivism",
+   "term_en": "Constructivism",
+   "term_de": "Konstruktivismus",
+   "pdf_pages": "58-61",
+   "printed_pages": "57-60",
+   "author": "E.E.",
+   "reading_paths": [
+    3
+   ],
+   "cross_refs": [
+    {
+     "as_written": "→autopoiesis",
+     "target_slug": "luhmann-autopoiesis"
+    },
+    {
+     "as_written": "[→Operation/Observation]",
+     "target_slug": "luhmann-operation-observation"
+    },
+    {
+     "as_written": "[→Paradox]",
+     "target_slug": "luhmann-paradox"
+    },
+    {
+     "as_written": "→codes",
+     "target_slug": "luhmann-code"
+    },
+    {
+     "as_written": "[→Autopoiesis]",
+     "target_slug": "luhmann-autopoiesis"
+    },
+    {
+     "as_written": "→scientific system",
+     "target_slug": "luhmann-scientific-system"
+    },
+    {
+     "as_written": "[→Differentiation of Society]",
+     "target_slug": "luhmann-differentiation-of-society"
+    }
+   ]
+  },
+  {
+   "slug": "luhmann-differentiation",
+   "term_en": "Differentiation",
+   "term_de": "Differenzierung/Ausdifferenzierung",
+   "pdf_pages": "62-65",
+   "printed_pages": "61-63",
+   "author": "C.B.",
+   "reading_paths": [
+    5
+   ],
+   "cross_refs": [
+    {
+     "as_written": "→world",
+     "target_slug": "luhmann-world"
+    },
+    {
+     "as_written": "→autopoiesis",
+     "target_slug": "luhmann-autopoiesis"
+    },
+    {
+     "as_written": "→Differentiation of Society",
+     "target_slug": "luhmann-differentiation-of-society"
+    },
+    {
+     "as_written": "→complexity",
+     "target_slug": "luhmann-complexity"
+    },
+    {
+     "as_written": "→double contingency",
+     "target_slug": "luhmann-double-contingency"
+    },
+    {
+     "as_written": "→interactions",
+     "target_slug": "luhmann-interaction"
+    },
+    {
+     "as_written": "→Organization",
+     "target_slug": "luhmann-organization"
+    }
+   ]
+  },
+  {
+   "slug": "luhmann-differentiation-of-society",
+   "term_en": "Differentiation of Society",
+   "term_de": "Differenzierung der Gesellschaft",
+   "pdf_pages": "66-71",
+   "printed_pages": "65-70",
+   "author": "C.B.",
+   "reading_paths": [
+    4,
+    5
+   ],
+   "cross_refs": [
+    {
+     "as_written": "→differentiation",
+     "target_slug": "luhmann-differentiation"
+    },
+    {
+     "as_written": "→structure",
+     "target_slug": "luhmann-structure"
+    },
+    {
+     "as_written": "→complexity",
+     "target_slug": "luhmann-complexity"
+    },
+    {
+     "as_written": "→Dissemination Media",
+     "target_slug": "luhmann-dissemination-media"
+    },
+    {
+     "as_written": "→Semantics",
+     "target_slug": "luhmann-semantics"
+    },
+    {
+     "as_written": "→self-description",
+     "target_slug": "luhmann-self-description"
+    },
+    {
+     "as_written": "→world society",
+     "target_slug": "luhmann-world-society"
+    },
+    {
+     "as_written": "→Code",
+     "target_slug": "luhmann-code"
+    },
+    {
+     "as_written": "→Operation/Observation",
+     "target_slug": "luhmann-operation-observation"
+    },
+    {
+     "as_written": "→Redundancy/Variety",
+     "target_slug": "luhmann-redundancy-variety"
+    },
+    {
+     "as_written": "→Interpenetration and Structural Coupling",
+     "target_slug": "luhmann-interpenetration-and-structural-coupling"
+    },
+    {
+     "as_written": "→Self-Reference",
+     "target_slug": "luhmann-self-reference"
+    },
+    {
+     "as_written": "→Organization",
+     "target_slug": "luhmann-organization"
+    }
+   ]
+  },
+  {
+   "slug": "luhmann-dissemination-media",
+   "term_en": "Dissemination Media",
+   "term_de": "Verbreitungsmedien",
+   "pdf_pages": "72-75",
+   "printed_pages": "71-74",
+   "author": "C.B.",
+   "reading_paths": [
+    6
+   ],
+   "cross_refs": [
+    {
+     "as_written": "[→Interaction]",
+     "target_slug": "luhmann-interaction"
+    },
+    {
+     "as_written": "[→Time]",
+     "target_slug": "luhmann-time"
+    },
+    {
+     "as_written": "[→Symbolically Generalized Media]",
+     "target_slug": "luhmann-symbolically-generalized-media"
+    },
+    {
+     "as_written": "[→Communication]",
+     "target_slug": "luhmann-communication"
+    },
+    {
+     "as_written": "[→Operation/Observation]",
+     "target_slug": "luhmann-operation-observation"
+    },
+    {
+     "as_written": "[→Self-Reference]",
+     "target_slug": "luhmann-self-reference"
+    },
+    {
+     "as_written": "→semantics",
+     "target_slug": "luhmann-semantics"
+    },
+    {
+     "as_written": "[→Differentiation of Society]",
+     "target_slug": "luhmann-differentiation-of-society"
+    },
+    {
+     "as_written": "→world society",
+     "target_slug": "luhmann-world-society"
+    },
+    {
+     "as_written": "[→Interpenetration and Structural Coupling]",
+     "target_slug": "luhmann-interpenetration-and-structural-coupling"
+    }
+   ]
+  },
+  {
+   "slug": "luhmann-double-contingency",
+   "term_en": "Double Contingency",
+   "term_de": "Doppelte Kontingenz",
+   "pdf_pages": "76-79",
+   "printed_pages": "75-77",
+   "author": "C.B.",
+   "reading_paths": [
+    4
+   ],
+   "cross_refs": [
+    {
+     "as_written": "→Meaning Dimensions",
+     "target_slug": "luhmann-meaning-dimensions"
+    },
+    {
+     "as_written": "→meaning-constituting systems",
+     "target_slug": "luhmann-meaning"
+    },
+    {
+     "as_written": "→Operation/Observation",
+     "target_slug": "luhmann-operation-observation"
+    },
+    {
+     "as_written": "→Expectations",
+     "target_slug": "luhmann-expectations"
+    },
+    {
+     "as_written": "→Self-Reference",
+     "target_slug": "luhmann-self-reference"
+    },
+    {
+     "as_written": "→Asymmetrization",
+     "target_slug": "luhmann-asymmetrization"
+    }
+   ]
+  },
+  {
+   "slug": "luhmann-economic-system",
+   "term_en": "Economic System",
+   "term_de": "Wirtschaftssystem",
+   "pdf_pages": "80-83",
+   "printed_pages": "79-81",
+   "author": "E.E.",
+   "reading_paths": [
+    5
+   ],
+   "cross_refs": [
+    {
+     "as_written": "→Property/Money",
+     "target_slug": "luhmann-property-money"
+    },
+    {
+     "as_written": "→paradoxes",
+     "target_slug": "luhmann-paradox"
+    },
+    {
+     "as_written": "→programs",
+     "target_slug": "luhmann-program"
+    }
+   ]
+  },
+  {
+   "slug": "luhmann-education-system",
+   "term_en": "Education System",
+   "term_de": "Erziehungssystem",
+   "pdf_pages": "84-87",
+   "printed_pages": "83-85",
+   "author": "G.C.",
+   "reading_paths": [
+    5
+   ],
+   "cross_refs": [
+    {
+     "as_written": "→Differentiation of Society",
+     "target_slug": "luhmann-differentiation-of-society"
+    },
+    {
+     "as_written": "→psychic systems",
+     "target_slug": "luhmann-psychic-systems"
+    },
+    {
+     "as_written": "→Medium/Form",
+     "target_slug": "luhmann-medium-form"
+    },
+    {
+     "as_written": "→code",
+     "target_slug": "luhmann-code"
+    },
+    {
+     "as_written": "→symbolically generalized medium",
+     "target_slug": "luhmann-symbolically-generalized-media"
+    },
+    {
+     "as_written": "→Interpenetration and Structural Coupling",
+     "target_slug": "luhmann-interpenetration-and-structural-coupling"
+    },
+    {
+     "as_written": "→Self-Reference",
+     "target_slug": "luhmann-self-reference"
+    }
+   ]
+  },
+  {
+   "slug": "luhmann-event",
+   "term_en": "Event",
+   "term_de": "Ereignis",
+   "pdf_pages": "88-91",
+   "printed_pages": "87-89",
+   "author": "G.C.",
+   "reading_paths": [
+    7
+   ],
+   "cross_refs": [
+    {
+     "as_written": "→autopoiesis",
+     "target_slug": "luhmann-autopoiesis"
+    },
+    {
+     "as_written": "→structures",
+     "target_slug": "luhmann-structure"
+    },
+    {
+     "as_written": "→expectations",
+     "target_slug": "luhmann-expectations"
+    },
+    {
+     "as_written": "→complexity",
+     "target_slug": "luhmann-complexity"
+    },
+    {
+     "as_written": "→Interpenetration and Structural Coupling",
+     "target_slug": "luhmann-interpenetration-and-structural-coupling"
+    },
+    {
+     "as_written": "→self-reference",
+     "target_slug": "luhmann-self-reference"
+    },
+    {
+     "as_written": "→Time",
+     "target_slug": "luhmann-time"
+    }
+   ]
+  },
+  {
+   "slug": "luhmann-evolution",
+   "term_en": "Evolution",
+   "term_de": "Evolution",
+   "pdf_pages": "92-95",
+   "printed_pages": "91-93",
+   "author": "G.C.",
+   "reading_paths": [
+    7
+   ],
+   "cross_refs": [
+    {
+     "as_written": "→System/Environment",
+     "target_slug": "luhmann-system-environment"
+    },
+    {
+     "as_written": "→Self-Reference, Autopoiesis",
+     "target_slug": "luhmann-self-reference"
+    },
+    {
+     "as_written": "→Self-Reference, Autopoiesis",
+     "target_slug": "luhmann-autopoiesis"
+    },
+    {
+     "as_written": "→complexity",
+     "target_slug": "luhmann-complexity"
+    },
+    {
+     "as_written": "→language",
+     "target_slug": "luhmann-language"
+    },
+    {
+     "as_written": "→negation",
+     "target_slug": "luhmann-negation"
+    },
+    {
+     "as_written": "→symbolically generalized media",
+     "target_slug": "luhmann-symbolically-generalized-media"
+    },
+    {
+     "as_written": "→complexity",
+     "target_slug": "luhmann-complexity"
+    },
+    {
+     "as_written": "→Interpenetration and Structural Coupling",
+     "target_slug": "luhmann-interpenetration-and-structural-coupling"
+    }
+   ]
+  },
+  {
+   "slug": "luhmann-expectations",
+   "term_en": "Expectations",
+   "term_de": "Erwartungen",
+   "pdf_pages": "96-99",
+   "printed_pages": "95-98",
+   "author": "C.B.",
+   "reading_paths": [
+    4
+   ],
+   "cross_refs": [
+    {
+     "as_written": "→meaning",
+     "target_slug": "luhmann-meaning"
+    },
+    {
+     "as_written": "→structures",
+     "target_slug": "luhmann-structure"
+    },
+    {
+     "as_written": "→Constructivism",
+     "target_slug": "luhmann-constructivism"
+    },
+    {
+     "as_written": "→autopoiesis",
+     "target_slug": "luhmann-autopoiesis"
+    },
+    {
+     "as_written": "→double contingency",
+     "target_slug": "luhmann-double-contingency"
+    },
+    {
+     "as_written": "→Communication",
+     "target_slug": "luhmann-communication"
+    },
+    {
+     "as_written": "→Functional Analysis",
+     "target_slug": "luhmann-functional-analysis"
+    },
+    {
+     "as_written": "→Legal System",
+     "target_slug": "luhmann-legal-system"
+    },
+    {
+     "as_written": "→truth",
+     "target_slug": "luhmann-truth"
+    }
+   ]
+  },
+  {
+   "slug": "luhmann-functional-analysis",
+   "term_en": "Functional Analysis",
+   "term_de": "Funktionale Analyse",
+   "pdf_pages": "100-101",
+   "printed_pages": "99-100",
+   "author": "C.B.",
+   "reading_paths": [
+    3
+   ],
+   "cross_refs": [
+    {
+     "as_written": "→complexity",
+     "target_slug": "luhmann-complexity"
+    },
+    {
+     "as_written": "→meaning-constituting systems",
+     "target_slug": "luhmann-meaning"
+    },
+    {
+     "as_written": "[→Sociological Enlightenment]",
+     "target_slug": "luhmann-sociological-enlightenment"
+    },
+    {
+     "as_written": "[→Autopoiesis]",
+     "target_slug": "luhmann-autopoiesis"
+    }
+   ]
+  },
+  {
+   "slug": "luhmann-identity-difference",
+   "term_en": "Identity/Difference",
+   "term_de": "Identität/Differenz",
+   "pdf_pages": "102-105",
+   "printed_pages": "101-104",
+   "author": "E.E.",
+   "reading_paths": [
+    3
+   ],
+   "cross_refs": [
+    {
+     "as_written": "[→Constructivism]",
+     "target_slug": "luhmann-constructivism"
+    },
+    {
+     "as_written": "→system/environment",
+     "target_slug": "luhmann-system-environment"
+    },
+    {
+     "as_written": "→operation/observation",
+     "target_slug": "luhmann-operation-observation"
+    },
+    {
+     "as_written": "[→Meaning]",
+     "target_slug": "luhmann-meaning"
+    },
+    {
+     "as_written": "[→Operation/Observation]",
+     "target_slug": "luhmann-operation-observation"
+    },
+    {
+     "as_written": "→code",
+     "target_slug": "luhmann-code"
+    },
+    {
+     "as_written": "→re-entry",
+     "target_slug": "luhmann-re-entry"
+    },
+    {
+     "as_written": "→information",
+     "target_slug": "luhmann-information"
+    },
+    {
+     "as_written": "→meaning",
+     "target_slug": "luhmann-meaning"
+    },
+    {
+     "as_written": "→meaning dimensions",
+     "target_slug": "luhmann-meaning-dimensions"
+    },
+    {
+     "as_written": "→expectations",
+     "target_slug": "luhmann-expectations"
+    },
+    {
+     "as_written": "→double contingency",
+     "target_slug": "luhmann-double-contingency"
+    },
+    {
+     "as_written": "→persons",
+     "target_slug": ""
+    },
+    {
+     "as_written": "→programs",
+     "target_slug": "luhmann-program"
+    },
+    {
+     "as_written": "→values",
+     "target_slug": "luhmann-values"
+    },
+    {
+     "as_written": "[→Autopoiesis]",
+     "target_slug": "luhmann-autopoiesis"
+    },
+    {
+     "as_written": "[→Self-Reference]",
+     "target_slug": "luhmann-self-reference"
+    }
+   ]
+  },
+  {
+   "slug": "luhmann-inclusion-exclusion",
+   "term_en": "Inclusion/Exclusion",
+   "term_de": "Inklusion/Exklusion",
+   "pdf_pages": "106-109",
+   "printed_pages": "105-108",
+   "author": "G.C.",
+   "reading_paths": [
+    4
+   ],
+   "cross_refs": [
+    {
+     "as_written": "→communication",
+     "target_slug": "luhmann-communication"
+    },
+    {
+     "as_written": "→Identity/Difference",
+     "target_slug": "luhmann-identity-difference"
+    },
+    {
+     "as_written": "→double contingency",
+     "target_slug": "luhmann-double-contingency"
+    },
+    {
+     "as_written": "→Differentiation of Society",
+     "target_slug": "luhmann-differentiation-of-society"
+    },
+    {
+     "as_written": "→organizations",
+     "target_slug": "luhmann-organization"
+    },
+    {
+     "as_written": "→self-description",
+     "target_slug": "luhmann-self-description"
+    }
+   ]
+  },
+  {
+   "slug": "luhmann-information",
+   "term_en": "Information",
+   "term_de": "Information",
+   "pdf_pages": "110-111",
+   "printed_pages": "109-110",
+   "author": "E.E.",
+   "reading_paths": [
+    3
+   ],
+   "cross_refs": [
+    {
+     "as_written": "→event",
+     "target_slug": "luhmann-event"
+    },
+    {
+     "as_written": "→structures",
+     "target_slug": "luhmann-structure"
+    },
+    {
+     "as_written": "[→Identity/Difference]",
+     "target_slug": "luhmann-identity-difference"
+    },
+    {
+     "as_written": "→expectations",
+     "target_slug": "luhmann-expectations"
+    },
+    {
+     "as_written": "→communication",
+     "target_slug": "luhmann-communication"
+    },
+    {
+     "as_written": "[→Self-Reference]",
+     "target_slug": "luhmann-self-reference"
+    },
+    {
+     "as_written": "[→Attribution]",
+     "target_slug": "luhmann-attribution"
+    }
+   ]
+  },
+  {
+   "slug": "luhmann-interaction",
+   "term_en": "Interaction",
+   "term_de": "Interaktion",
+   "pdf_pages": "112-115",
+   "printed_pages": "111-113",
+   "author": "C.B.",
+   "reading_paths": [
+    4
+   ],
+   "cross_refs": [
+    {
+     "as_written": "→double contingency",
+     "target_slug": "luhmann-double-contingency"
+    },
+    {
+     "as_written": "[→Complexity]",
+     "target_slug": "luhmann-complexity"
+    },
+    {
+     "as_written": "[→Code]",
+     "target_slug": "luhmann-code"
+    },
+    {
+     "as_written": "→meaning dimensions",
+     "target_slug": "luhmann-meaning-dimensions"
+    },
+    {
+     "as_written": "→Attribution",
+     "target_slug": "luhmann-attribution"
+    },
+    {
+     "as_written": "→society",
+     "target_slug": "luhmann-society"
+    },
+    {
+     "as_written": "[→Differentiation of Society]",
+     "target_slug": "luhmann-differentiation-of-society"
+    },
+    {
+     "as_written": "[→Dissemination Media]",
+     "target_slug": "luhmann-dissemination-media"
+    },
+    {
+     "as_written": "[→Symbolically Generalized Media]",
+     "target_slug": "luhmann-symbolically-generalized-media"
+    }
+   ]
+  },
+  {
+   "slug": "luhmann-interpenetration-and-structural-coupling",
+   "term_en": "Interpenetration and Structural Coupling",
+   "term_de": "Interpenetration und strukturelle Kopplung",
+   "pdf_pages": "116-121",
+   "printed_pages": "115-119",
+   "author": "C.B.",
+   "reading_paths": [
+    4
+   ],
+   "cross_refs": [
+    {
+     "as_written": "→Autopoiesis",
+     "target_slug": "luhmann-autopoiesis"
+    },
+    {
+     "as_written": "→system/environment",
+     "target_slug": "luhmann-system-environment"
+    },
+    {
+     "as_written": "→social systems",
+     "target_slug": "luhmann-social-system"
+    },
+    {
+     "as_written": "→psychic systems",
+     "target_slug": "luhmann-psychic-systems"
+    },
+    {
+     "as_written": "→meaning-constituting systems",
+     "target_slug": "luhmann-meaning"
+    },
+    {
+     "as_written": "→communication",
+     "target_slug": "luhmann-communication"
+    },
+    {
+     "as_written": "→Operation/Observation",
+     "target_slug": "luhmann-operation-observation"
+    },
+    {
+     "as_written": "→complexity",
+     "target_slug": "luhmann-complexity"
+    },
+    {
+     "as_written": "→Constructivism",
+     "target_slug": "luhmann-constructivism"
+    },
+    {
+     "as_written": "→expectations",
+     "target_slug": "luhmann-expectations"
+    },
+    {
+     "as_written": "→Differentiation of Society",
+     "target_slug": "luhmann-differentiation-of-society"
+    }
+   ]
+  },
+  {
+   "slug": "luhmann-language",
+   "term_en": "Language",
+   "term_de": "Sprache",
+   "pdf_pages": "122-125",
+   "printed_pages": "121-123",
+   "author": "E.E.",
+   "reading_paths": [
+    6
+   ],
+   "cross_refs": [
+    {
+     "as_written": "→communication",
+     "target_slug": "luhmann-communication"
+    },
+    {
+     "as_written": "[→Identity/Difference]",
+     "target_slug": "luhmann-identity-difference"
+    },
+    {
+     "as_written": "[→Self-Reference]",
+     "target_slug": "luhmann-self-reference"
+    },
+    {
+     "as_written": "[→Dissemination Media]",
+     "target_slug": "luhmann-dissemination-media"
+    },
+    {
+     "as_written": "→negation",
+     "target_slug": "luhmann-negation"
+    },
+    {
+     "as_written": "→code",
+     "target_slug": "luhmann-code"
+    },
+    {
+     "as_written": "→information",
+     "target_slug": "luhmann-information"
+    },
+    {
+     "as_written": "→evolution",
+     "target_slug": "luhmann-evolution"
+    },
+    {
+     "as_written": "→interpenetration",
+     "target_slug": "luhmann-interpenetration-and-structural-coupling"
+    },
+    {
+     "as_written": "[→Medium/Form]",
+     "target_slug": "luhmann-medium-form"
+    }
+   ]
+  },
+  {
+   "slug": "luhmann-legal-system",
+   "term_en": "Legal System",
+   "term_de": "Rechtssystem",
+   "pdf_pages": "126-129",
+   "printed_pages": "125-127",
+   "author": "G.C.",
+   "reading_paths": [
+    5
+   ],
+   "cross_refs": [
+    {
+     "as_written": "→Differentiation of Society",
+     "target_slug": "luhmann-differentiation-of-society"
+    },
+    {
+     "as_written": "→expectations",
+     "target_slug": "luhmann-expectations"
+    },
+    {
+     "as_written": "→code",
+     "target_slug": "luhmann-code"
+    },
+    {
+     "as_written": "→Meaning Dimensions",
+     "target_slug": "luhmann-meaning-dimensions"
+    },
+    {
+     "as_written": "→programs",
+     "target_slug": "luhmann-program"
+    },
+    {
+     "as_written": "→self-reference",
+     "target_slug": "luhmann-self-reference"
+    },
+    {
+     "as_written": "→Evolution",
+     "target_slug": "luhmann-evolution"
+    },
+    {
+     "as_written": "→paradoxes",
+     "target_slug": "luhmann-paradox"
+    },
+    {
+     "as_written": "→Conflict",
+     "target_slug": "luhmann-conflict"
+    }
+   ]
+  },
+  {
+   "slug": "luhmann-love",
+   "term_en": "Love",
+   "term_de": "Liebe",
+   "pdf_pages": "130-133",
+   "printed_pages": "129-131",
+   "author": "C.B.",
+   "reading_paths": [
+    6
+   ],
+   "cross_refs": [
+    {
+     "as_written": "→symbolically generalized medium",
+     "target_slug": "luhmann-symbolically-generalized-media"
+    },
+    {
+     "as_written": "→psychic system",
+     "target_slug": "luhmann-psychic-systems"
+    },
+    {
+     "as_written": "[→System of Families]",
+     "target_slug": "luhmann-system-of-families"
+    },
+    {
+     "as_written": "[→Differentiation of Society]",
+     "target_slug": "luhmann-differentiation-of-society"
+    }
+   ]
+  },
+  {
+   "slug": "luhmann-mass-media",
+   "term_en": "Mass Media",
+   "term_de": "Massenmedien",
+   "pdf_pages": "134-137",
+   "printed_pages": "133-135",
+   "author": "E.E.",
+   "reading_paths": [],
+   "cross_refs": [
+    {
+     "as_written": "→code",
+     "target_slug": "luhmann-code"
+    },
+    {
+     "as_written": "→information",
+     "target_slug": "luhmann-information"
+    },
+    {
+     "as_written": "→program areas",
+     "target_slug": "luhmann-program"
+    },
+    {
+     "as_written": "[→Interpenetration and Structural Coupling]",
+     "target_slug": "luhmann-interpenetration-and-structural-coupling"
+    },
+    {
+     "as_written": "[→Time]",
+     "target_slug": "luhmann-time"
+    }
+   ]
+  },
+  {
+   "slug": "luhmann-meaning",
+   "term_en": "Meaning",
+   "term_de": "Sinn",
+   "pdf_pages": "138-141",
+   "printed_pages": "137-139",
+   "author": "C.B.",
+   "reading_paths": [
+    1
+   ],
+   "cross_refs": [
+    {
+     "as_written": "[→Medium/Form]",
+     "target_slug": "luhmann-medium-form"
+    },
+    {
+     "as_written": "→self-reference",
+     "target_slug": "luhmann-self-reference"
+    },
+    {
+     "as_written": "→complexity",
+     "target_slug": "luhmann-complexity"
+    },
+    {
+     "as_written": "→negation",
+     "target_slug": "luhmann-negation"
+    },
+    {
+     "as_written": "→social systems",
+     "target_slug": "luhmann-social-system"
+    },
+    {
+     "as_written": "→psychic systems",
+     "target_slug": "luhmann-psychic-systems"
+    },
+    {
+     "as_written": "→self-reference",
+     "target_slug": "luhmann-self-reference"
+    },
+    {
+     "as_written": "→world",
+     "target_slug": "luhmann-world"
+    },
+    {
+     "as_written": "[→System/Environment]",
+     "target_slug": "luhmann-system-environment"
+    }
+   ]
+  },
+  {
+   "slug": "luhmann-meaning-dimensions",
+   "term_en": "Meaning Dimensions",
+   "term_de": "Sinndimensionen",
+   "pdf_pages": "142-145",
+   "printed_pages": "141-143",
+   "author": "G.C.",
+   "reading_paths": [
+    1,
+    7
+   ],
+   "cross_refs": [
+    {
+     "as_written": "→Meaning",
+     "target_slug": "luhmann-meaning"
+    },
+    {
+     "as_written": "→complexity",
+     "target_slug": "luhmann-complexity"
+    },
+    {
+     "as_written": "→double contingency",
+     "target_slug": "luhmann-double-contingency"
+    },
+    {
+     "as_written": "[→Time]",
+     "target_slug": "luhmann-time"
+    },
+    {
+     "as_written": "→structures",
+     "target_slug": "luhmann-structure"
+    },
+    {
+     "as_written": "→processes",
+     "target_slug": "luhmann-process"
+    }
+   ]
+  },
+  {
+   "slug": "luhmann-medical-system",
+   "term_en": "Medical System",
+   "term_de": "Krankensystem",
+   "pdf_pages": "146-149",
+   "printed_pages": "145-147",
+   "author": "C.B.",
+   "reading_paths": [
+    5
+   ],
+   "cross_refs": [
+    {
+     "as_written": "→Differentiation of Society",
+     "target_slug": "luhmann-differentiation-of-society"
+    },
+    {
+     "as_written": "→code",
+     "target_slug": "luhmann-code"
+    },
+    {
+     "as_written": "→Autopoiesis",
+     "target_slug": "luhmann-autopoiesis"
+    },
+    {
+     "as_written": "→Psychic Systems",
+     "target_slug": "luhmann-psychic-systems"
+    },
+    {
+     "as_written": "→symbolically generalized medium",
+     "target_slug": "luhmann-symbolically-generalized-media"
+    },
+    {
+     "as_written": "→Self-Reference",
+     "target_slug": "luhmann-self-reference"
+    }
+   ]
+  },
+  {
+   "slug": "luhmann-medium-form",
+   "term_en": "Medium/Form",
+   "term_de": "Medium/Form",
+   "pdf_pages": "150-151",
+   "printed_pages": "149-150",
+   "author": "G.C., E.E.",
+   "reading_paths": [
+    6
+   ],
+   "cross_refs": [
+    {
+     "as_written": "→language",
+     "target_slug": "luhmann-language"
+    },
+    {
+     "as_written": "→dissemination media",
+     "target_slug": "luhmann-dissemination-media"
+    },
+    {
+     "as_written": "→symbolically generalized media",
+     "target_slug": "luhmann-symbolically-generalized-media"
+    },
+    {
+     "as_written": "[→Evolution]",
+     "target_slug": "luhmann-evolution"
+    }
+   ]
+  },
+  {
+   "slug": "luhmann-morality",
+   "term_en": "Morality",
+   "term_de": "Moral",
+   "pdf_pages": "152-155",
+   "printed_pages": "151-153",
+   "author": "G.C.",
+   "reading_paths": [
+    6
+   ],
+   "cross_refs": [
+    {
+     "as_written": "[→Code]",
+     "target_slug": "luhmann-code"
+    },
+    {
+     "as_written": "[→Inclusion/exclusion]",
+     "target_slug": "luhmann-inclusion-exclusion"
+    },
+    {
+     "as_written": "[→Symbolically Generalized Media]",
+     "target_slug": "luhmann-symbolically-generalized-media"
+    },
+    {
+     "as_written": "→double contingency",
+     "target_slug": "luhmann-double-contingency"
+    },
+    {
+     "as_written": "[→Differentiation of Society]",
+     "target_slug": "luhmann-differentiation-of-society"
+    },
+    {
+     "as_written": "[→Self-Reference]",
+     "target_slug": "luhmann-self-reference"
+    },
+    {
+     "as_written": "[→Risk/Danger]",
+     "target_slug": "luhmann-risk-danger"
+    }
+   ]
+  },
+  {
+   "slug": "luhmann-negation",
+   "term_en": "Negation",
+   "term_de": "Negation",
+   "pdf_pages": "156-157",
+   "printed_pages": "155-156",
+   "author": "G.C.",
+   "reading_paths": [
+    1
+   ],
+   "cross_refs": [
+    {
+     "as_written": "[→Meaning]",
+     "target_slug": "luhmann-meaning"
+    },
+    {
+     "as_written": "→world",
+     "target_slug": "luhmann-world"
+    },
+    {
+     "as_written": "→complexity",
+     "target_slug": "luhmann-complexity"
+    },
+    {
+     "as_written": "[→Operation/Observation]",
+     "target_slug": "luhmann-operation-observation"
+    },
+    {
+     "as_written": "[→Constructivism]",
+     "target_slug": "luhmann-constructivism"
+    }
+   ]
+  },
+  {
+   "slug": "luhmann-operation-observation",
+   "term_en": "Operation/Observation",
+   "term_de": "Operation/Beobachtung",
+   "pdf_pages": "158-163",
+   "printed_pages": "157-161",
+   "author": "E.E.",
+   "reading_paths": [
+    2,
+    3
+   ],
+   "cross_refs": [
+    {
+     "as_written": "[→Constructivism]",
+     "target_slug": "luhmann-constructivism"
+    },
+    {
+     "as_written": "→autopoiesis",
+     "target_slug": "luhmann-autopoiesis"
+    },
+    {
+     "as_written": "→time",
+     "target_slug": "luhmann-time"
+    },
+    {
+     "as_written": "[→Identity/Difference]",
+     "target_slug": "luhmann-identity-difference"
+    },
+    {
+     "as_written": "→meaning-constituting systems",
+     "target_slug": "luhmann-meaning"
+    },
+    {
+     "as_written": "[→Identity/Difference]",
+     "target_slug": "luhmann-identity-difference"
+    },
+    {
+     "as_written": "→information",
+     "target_slug": "luhmann-information"
+    },
+    {
+     "as_written": "[→Constructivism]",
+     "target_slug": "luhmann-constructivism"
+    },
+    {
+     "as_written": "→paradox",
+     "target_slug": "luhmann-paradox"
+    },
+    {
+     "as_written": "[→Constructivism]",
+     "target_slug": "luhmann-constructivism"
+    },
+    {
+     "as_written": "[→Self-Reference]",
+     "target_slug": "luhmann-self-reference"
+    },
+    {
+     "as_written": "[→Autopoiesis]",
+     "target_slug": "luhmann-autopoiesis"
+    },
+    {
+     "as_written": "[→Self-Reference]",
+     "target_slug": "luhmann-self-reference"
+    },
+    {
+     "as_written": "→re-entry",
+     "target_slug": "luhmann-re-entry"
+    },
+    {
+     "as_written": "→events",
+     "target_slug": "luhmann-event"
+    },
+    {
+     "as_written": "[→Asymmetrization]",
+     "target_slug": "luhmann-asymmetrization"
+    }
+   ]
+  },
+  {
+   "slug": "luhmann-organization",
+   "term_en": "Organization",
+   "term_de": "Organisation",
+   "pdf_pages": "164-167",
+   "printed_pages": "163-165",
+   "author": "G.C.",
+   "reading_paths": [
+    4
+   ],
+   "cross_refs": [
+    {
+     "as_written": "→interaction",
+     "target_slug": "luhmann-interaction"
+    },
+    {
+     "as_written": "→society",
+     "target_slug": "luhmann-society"
+    },
+    {
+     "as_written": "→programs",
+     "target_slug": "luhmann-program"
+    },
+    {
+     "as_written": "→expectations",
+     "target_slug": "luhmann-expectations"
+    },
+    {
+     "as_written": "[→Differentiation of Society]",
+     "target_slug": "luhmann-differentiation-of-society"
+    }
+   ]
+  },
+  {
+   "slug": "luhmann-paradox",
+   "term_en": "Paradox",
+   "term_de": "Paradoxie",
+   "pdf_pages": "168-171",
+   "printed_pages": "167-170",
+   "author": "G.C.",
+   "reading_paths": [
+    2
+   ],
+   "cross_refs": [
+    {
+     "as_written": "[→Operation/Observation]",
+     "target_slug": "luhmann-operation-observation"
+    },
+    {
+     "as_written": "[→System/Environment]",
+     "target_slug": "luhmann-system-environment"
+    },
+    {
+     "as_written": "[→Self-Reference]",
+     "target_slug": "luhmann-self-reference"
+    },
+    {
+     "as_written": "→symbolically generalized media",
+     "target_slug": "luhmann-symbolically-generalized-media"
+    },
+    {
+     "as_written": "[→Operation/Observation]",
+     "target_slug": "luhmann-operation-observation"
+    },
+    {
+     "as_written": "[→Asymmetrization]",
+     "target_slug": "luhmann-asymmetrization"
+    },
+    {
+     "as_written": "[→Differentiation of Society]",
+     "target_slug": "luhmann-differentiation-of-society"
+    },
+    {
+     "as_written": "→scientific system",
+     "target_slug": "luhmann-scientific-system"
+    },
+    {
+     "as_written": "→programs",
+     "target_slug": "luhmann-program"
+    }
+   ]
+  },
+  {
+   "slug": "luhmann-political-system",
+   "term_en": "Political System",
+   "term_de": "Politisches System",
+   "pdf_pages": "172-175",
+   "printed_pages": "171-174",
+   "author": "C.B.",
+   "reading_paths": [
+    5
+   ],
+   "cross_refs": [
+    {
+     "as_written": "→Differentiation of Society",
+     "target_slug": "luhmann-differentiation-of-society"
+    },
+    {
+     "as_written": "→power",
+     "target_slug": "luhmann-power"
+    },
+    {
+     "as_written": "→code",
+     "target_slug": "luhmann-code"
+    },
+    {
+     "as_written": "→Inclusion/Exclusion",
+     "target_slug": "luhmann-inclusion-exclusion"
+    },
+    {
+     "as_written": "→money",
+     "target_slug": "luhmann-property-money"
+    },
+    {
+     "as_written": "→Legal System",
+     "target_slug": "luhmann-legal-system"
+    },
+    {
+     "as_written": "→world society",
+     "target_slug": "luhmann-world-society"
+    }
+   ]
+  },
+  {
+   "slug": "luhmann-power",
+   "term_en": "Power",
+   "term_de": "Macht",
+   "pdf_pages": "176-179",
+   "printed_pages": "175-177",
+   "author": "C.B.",
+   "reading_paths": [
+    6
+   ],
+   "cross_refs": [
+    {
+     "as_written": "→symbolically generalized medium",
+     "target_slug": "luhmann-symbolically-generalized-media"
+    },
+    {
+     "as_written": "[→Differentiation of Society]",
+     "target_slug": "luhmann-differentiation-of-society"
+    },
+    {
+     "as_written": "→political system",
+     "target_slug": "luhmann-political-system"
+    },
+    {
+     "as_written": "[→Symbolically Generalized Media]",
+     "target_slug": "luhmann-symbolically-generalized-media"
+    },
+    {
+     "as_written": "[→Legal System]",
+     "target_slug": "luhmann-legal-system"
+    },
+    {
+     "as_written": "→code",
+     "target_slug": "luhmann-code"
+    }
+   ]
+  },
+  {
+   "slug": "luhmann-process",
+   "term_en": "Process",
+   "term_de": "Prozess",
+   "pdf_pages": "180-181",
+   "printed_pages": "179",
+   "author": "G.C.",
+   "reading_paths": [
+    2,
+    7
+   ],
+   "cross_refs": [
+    {
+     "as_written": "→events",
+     "target_slug": "luhmann-event"
+    },
+    {
+     "as_written": "→structures",
+     "target_slug": "luhmann-structure"
+    }
+   ]
+  },
+  {
+   "slug": "luhmann-program",
+   "term_en": "Program",
+   "term_de": "Programm",
+   "pdf_pages": "182-185",
+   "printed_pages": "181-183",
+   "author": "E.E.",
+   "reading_paths": [
+    5
+   ],
+   "cross_refs": [
+    {
+     "as_written": "→code",
+     "target_slug": "luhmann-code"
+    },
+    {
+     "as_written": "→Differentiation of Society",
+     "target_slug": "luhmann-differentiation-of-society"
+    },
+    {
+     "as_written": "→Autopoiesis",
+     "target_slug": "luhmann-autopoiesis"
+    },
+    {
+     "as_written": "→Operation/Observation",
+     "target_slug": "luhmann-operation-observation"
+    },
+    {
+     "as_written": "→Identity/Difference",
+     "target_slug": "luhmann-identity-difference"
+    }
+   ]
+  },
+  {
+   "slug": "luhmann-property-money",
+   "term_en": "Property/Money",
+   "term_de": "Eigentum/Geld",
+   "pdf_pages": "186-187",
+   "printed_pages": "185-186",
+   "author": "E.E.",
+   "reading_paths": [
+    6
+   ],
+   "cross_refs": [
+    {
+     "as_written": "→symbolically generalized medium",
+     "target_slug": "luhmann-symbolically-generalized-media"
+    },
+    {
+     "as_written": "→attribution",
+     "target_slug": "luhmann-attribution"
+    },
+    {
+     "as_written": "[→Economic System]",
+     "target_slug": "luhmann-economic-system"
+    }
+   ]
+  },
+  {
+   "slug": "luhmann-protest",
+   "term_en": "Protest",
+   "term_de": "Protest",
+   "pdf_pages": "188-189",
+   "printed_pages": "187-188",
+   "author": "G.C.",
+   "reading_paths": [],
+   "cross_refs": [
+    {
+     "as_written": "→paradox",
+     "target_slug": "luhmann-paradox"
+    },
+    {
+     "as_written": "→codes",
+     "target_slug": "luhmann-code"
+    },
+    {
+     "as_written": "[→Program]",
+     "target_slug": "luhmann-program"
+    },
+    {
+     "as_written": "[→Interpenetration and structural coupling]",
+     "target_slug": "luhmann-interpenetration-and-structural-coupling"
+    },
+    {
+     "as_written": "[→Autopoiesis]",
+     "target_slug": "luhmann-autopoiesis"
+    },
+    {
+     "as_written": "[→Self-Reference]",
+     "target_slug": "luhmann-self-reference"
+    }
+   ]
+  },
+  {
+   "slug": "luhmann-psychic-systems",
+   "term_en": "Psychic Systems",
+   "term_de": "Psychische Systeme",
+   "pdf_pages": "190-191",
+   "printed_pages": "189-190",
+   "author": "E.E.",
+   "reading_paths": [
+    4
+   ],
+   "cross_refs": [
+    {
+     "as_written": "→social systems",
+     "target_slug": "luhmann-social-system"
+    },
+    {
+     "as_written": "→Operation/Observation",
+     "target_slug": "luhmann-operation-observation"
+    },
+    {
+     "as_written": "→Interpenetration and Structural Coupling",
+     "target_slug": "luhmann-interpenetration-and-structural-coupling"
+    },
+    {
+     "as_written": "→Inclusion/Exclusion",
+     "target_slug": "luhmann-inclusion-exclusion"
+    },
+    {
+     "as_written": "→Operation/Observation",
+     "target_slug": "luhmann-operation-observation"
+    },
+    {
+     "as_written": "→meaning-constituting system",
+     "target_slug": "luhmann-meaning"
+    },
+    {
+     "as_written": "→self-reference/otherreference",
+     "target_slug": "luhmann-self-reference"
+    },
+    {
+     "as_written": "→Language",
+     "target_slug": "luhmann-language"
+    }
+   ]
+  },
+  {
+   "slug": "luhmann-rationality",
+   "term_en": "Rationality",
+   "term_de": "Rationalität",
+   "pdf_pages": "192-193",
+   "printed_pages": "191-192",
+   "author": "E.E.",
+   "reading_paths": [
+    3
+   ],
+   "cross_refs": [
+    {
+     "as_written": "[→Operation/Observation]",
+     "target_slug": "luhmann-operation-observation"
+    },
+    {
+     "as_written": "→information",
+     "target_slug": "luhmann-information"
+    },
+    {
+     "as_written": "[→Re-entry]",
+     "target_slug": "luhmann-re-entry"
+    },
+    {
+     "as_written": "[→Differentiation of Society]",
+     "target_slug": "luhmann-differentiation-of-society"
+    },
+    {
+     "as_written": "[→Identity/Difference]",
+     "target_slug": "luhmann-identity-difference"
+    }
+   ]
+  },
+  {
+   "slug": "luhmann-redundancy-variety",
+   "term_en": "Redundancy/Variety",
+   "term_de": "Redundanz/Varietät",
+   "pdf_pages": "194-195",
+   "printed_pages": "193-194",
+   "author": "E.E.",
+   "reading_paths": [
+    2
+   ],
+   "cross_refs": [
+    {
+     "as_written": "→Differentiation of Society",
+     "target_slug": "luhmann-differentiation-of-society"
+    }
+   ]
+  },
+  {
+   "slug": "luhmann-re-entry",
+   "term_en": "Re-entry",
+   "term_de": "Re-entry",
+   "pdf_pages": "196-197",
+   "printed_pages": "195-196",
+   "author": "E.E.",
+   "reading_paths": [
+    3
+   ],
+   "cross_refs": [
+    {
+     "as_written": "[→Autopoiesis]",
+     "target_slug": "luhmann-autopoiesis"
+    },
+    {
+     "as_written": "→code",
+     "target_slug": "luhmann-code"
+    },
+    {
+     "as_written": "→paradox",
+     "target_slug": "luhmann-paradox"
+    },
+    {
+     "as_written": "[→Operation/Observation]",
+     "target_slug": "luhmann-operation-observation"
+    },
+    {
+     "as_written": "→paradox",
+     "target_slug": "luhmann-paradox"
+    },
+    {
+     "as_written": "[→Code]",
+     "target_slug": "luhmann-code"
+    }
+   ]
+  },
+  {
+   "slug": "luhmann-religious-system",
+   "term_en": "Religious System",
+   "term_de": "Religionssystem",
+   "pdf_pages": "198-201",
+   "printed_pages": "197-200",
+   "author": "G.C.",
+   "reading_paths": [
+    5
+   ],
+   "cross_refs": [
+    {
+     "as_written": "→Paradox",
+     "target_slug": "luhmann-paradox"
+    },
+    {
+     "as_written": "→Identity/Difference",
+     "target_slug": "luhmann-identity-difference"
+    },
+    {
+     "as_written": "→Code",
+     "target_slug": "luhmann-code"
+    },
+    {
+     "as_written": "→re-entry",
+     "target_slug": "luhmann-re-entry"
+    },
+    {
+     "as_written": "→morality",
+     "target_slug": "luhmann-morality"
+    },
+    {
+     "as_written": "→Differentiation of Society",
+     "target_slug": "luhmann-differentiation-of-society"
+    },
+    {
+     "as_written": "→symbolically generalized media",
+     "target_slug": "luhmann-symbolically-generalized-media"
+    },
+    {
+     "as_written": "→Attribution",
+     "target_slug": "luhmann-attribution"
+    },
+    {
+     "as_written": "→Inclusion/Exclusion",
+     "target_slug": "luhmann-inclusion-exclusion"
+    }
+   ]
+  },
+  {
+   "slug": "luhmann-risk-danger",
+   "term_en": "Risk/Danger",
+   "term_de": "Risiko/Gefahr",
+   "pdf_pages": "202-205",
+   "printed_pages": "201-203",
+   "author": "E.E.",
+   "reading_paths": [
+    5
+   ],
+   "cross_refs": [
+    {
+     "as_written": "→Attribution",
+     "target_slug": "luhmann-attribution"
+    },
+    {
+     "as_written": "→Operation/Observation",
+     "target_slug": "luhmann-operation-observation"
+    },
+    {
+     "as_written": "→Legal System",
+     "target_slug": "luhmann-legal-system"
+    },
+    {
+     "as_written": "→expectations",
+     "target_slug": "luhmann-expectations"
+    },
+    {
+     "as_written": "→Economic System",
+     "target_slug": "luhmann-economic-system"
+    }
+   ]
+  },
+  {
+   "slug": "luhmann-scientific-system",
+   "term_en": "Scientific System",
+   "term_de": "Wissenschaftssystem",
+   "pdf_pages": "206-209",
+   "printed_pages": "205-207",
+   "author": "G.C.",
+   "reading_paths": [
+    3,
+    5
+   ],
+   "cross_refs": [
+    {
+     "as_written": "→Differentiation of Society",
+     "target_slug": "luhmann-differentiation-of-society"
+    },
+    {
+     "as_written": "→truth",
+     "target_slug": "luhmann-truth"
+    },
+    {
+     "as_written": "→symbolically generalized medium",
+     "target_slug": "luhmann-symbolically-generalized-media"
+    },
+    {
+     "as_written": "→expectations",
+     "target_slug": "luhmann-expectations"
+    },
+    {
+     "as_written": "→Truth",
+     "target_slug": "luhmann-truth"
+    },
+    {
+     "as_written": "→programs",
+     "target_slug": "luhmann-program"
+    },
+    {
+     "as_written": "→re-entry",
+     "target_slug": "luhmann-re-entry"
+    },
+    {
+     "as_written": "→constructivism",
+     "target_slug": "luhmann-constructivism"
+    }
+   ]
+  },
+  {
+   "slug": "luhmann-self-description",
+   "term_en": "Self-description",
+   "term_de": "Selbstbeschreibung",
+   "pdf_pages": "210-213",
+   "printed_pages": "209-212",
+   "author": "C.B.",
+   "reading_paths": [],
+   "cross_refs": [
+    {
+     "as_written": "→Operation/Observation",
+     "target_slug": "luhmann-operation-observation"
+    },
+    {
+     "as_written": "→social system",
+     "target_slug": "luhmann-social-system"
+    },
+    {
+     "as_written": "→communication",
+     "target_slug": "luhmann-communication"
+    },
+    {
+     "as_written": "→semantics",
+     "target_slug": "luhmann-semantics"
+    },
+    {
+     "as_written": "→Time",
+     "target_slug": "luhmann-time"
+    },
+    {
+     "as_written": "→Self-Reference",
+     "target_slug": "luhmann-self-reference"
+    },
+    {
+     "as_written": "→language",
+     "target_slug": "luhmann-language"
+    },
+    {
+     "as_written": "→dissemination media",
+     "target_slug": "luhmann-dissemination-media"
+    },
+    {
+     "as_written": "→Differentiation of Society",
+     "target_slug": "luhmann-differentiation-of-society"
+    },
+    {
+     "as_written": "→mass media",
+     "target_slug": "luhmann-mass-media"
+    },
+    {
+     "as_written": "→re-entry",
+     "target_slug": "luhmann-re-entry"
+    }
+   ]
+  },
+  {
+   "slug": "luhmann-self-reference",
+   "term_en": "Self-Reference",
+   "term_de": "Selbstreferenz",
+   "pdf_pages": "214-217",
+   "printed_pages": "213-216",
+   "author": "G.C.",
+   "reading_paths": [
+    2
+   ],
+   "cross_refs": [
+    {
+     "as_written": "→Operation/Observation",
+     "target_slug": "luhmann-operation-observation"
+    },
+    {
+     "as_written": "→System/Environment",
+     "target_slug": "luhmann-system-environment"
+    },
+    {
+     "as_written": "→communication",
+     "target_slug": "luhmann-communication"
+    },
+    {
+     "as_written": "→Autopoiesis",
+     "target_slug": "luhmann-autopoiesis"
+    },
+    {
+     "as_written": "→Asymmetrization",
+     "target_slug": "luhmann-asymmetrization"
+    },
+    {
+     "as_written": "→meaning",
+     "target_slug": "luhmann-meaning"
+    },
+    {
+     "as_written": "→structures",
+     "target_slug": "luhmann-structure"
+    },
+    {
+     "as_written": "→process",
+     "target_slug": "luhmann-process"
+    },
+    {
+     "as_written": "→re-entry",
+     "target_slug": "luhmann-re-entry"
+    },
+    {
+     "as_written": "→Differentiation of Society",
+     "target_slug": "luhmann-differentiation-of-society"
+    },
+    {
+     "as_written": "→complexity",
+     "target_slug": "luhmann-complexity"
+    },
+    {
+     "as_written": "→System/Environment",
+     "target_slug": "luhmann-system-environment"
+    },
+    {
+     "as_written": "→self-description",
+     "target_slug": "luhmann-self-description"
+    }
+   ]
+  },
+  {
+   "slug": "luhmann-semantics",
+   "term_en": "Semantics",
+   "term_de": "Semantik",
+   "pdf_pages": "218-221",
+   "printed_pages": "217-219",
+   "author": "C.B.",
+   "reading_paths": [
+    4
+   ],
+   "cross_refs": [
+    {
+     "as_written": "→society",
+     "target_slug": "luhmann-society"
+    },
+    {
+     "as_written": "→meaning",
+     "target_slug": "luhmann-meaning"
+    },
+    {
+     "as_written": "→communication",
+     "target_slug": "luhmann-communication"
+    },
+    {
+     "as_written": "[→Art]",
+     "target_slug": "luhmann-art-system"
+    },
+    {
+     "as_written": "[→Operation/Observation]",
+     "target_slug": "luhmann-operation-observation"
+    },
+    {
+     "as_written": "→self-descriptions",
+     "target_slug": "luhmann-self-description"
+    },
+    {
+     "as_written": "→dissemination media",
+     "target_slug": "luhmann-dissemination-media"
+    },
+    {
+     "as_written": "[→Differentiation of Society]",
+     "target_slug": "luhmann-differentiation-of-society"
+    },
+    {
+     "as_written": "[→Self-Reference]",
+     "target_slug": "luhmann-self-reference"
+    }
+   ]
+  },
+  {
+   "slug": "luhmann-social-system",
+   "term_en": "Social System",
+   "term_de": "Soziales System",
+   "pdf_pages": "222-223",
+   "printed_pages": "221-222",
+   "author": "C.B.",
+   "reading_paths": [
+    4
+   ],
+   "cross_refs": [
+    {
+     "as_written": "→Autopoiesis",
+     "target_slug": "luhmann-autopoiesis"
+    },
+    {
+     "as_written": "→Self-Reference",
+     "target_slug": "luhmann-self-reference"
+    },
+    {
+     "as_written": "→System/Environment",
+     "target_slug": "luhmann-system-environment"
+    },
+    {
+     "as_written": "→meaning-constituting system",
+     "target_slug": "luhmann-meaning"
+    },
+    {
+     "as_written": "→communications",
+     "target_slug": "luhmann-communication"
+    },
+    {
+     "as_written": "→double contingency",
+     "target_slug": "luhmann-double-contingency"
+    },
+    {
+     "as_written": "→Autopoiesis",
+     "target_slug": "luhmann-autopoiesis"
+    },
+    {
+     "as_written": "→interactions",
+     "target_slug": "luhmann-interaction"
+    },
+    {
+     "as_written": "→organizations",
+     "target_slug": "luhmann-organization"
+    },
+    {
+     "as_written": "→society",
+     "target_slug": "luhmann-society"
+    }
+   ]
+  },
+  {
+   "slug": "luhmann-society",
+   "term_en": "Society",
+   "term_de": "Gesellschaft",
+   "pdf_pages": "224-225",
+   "printed_pages": "223-224",
+   "author": "C.B.",
+   "reading_paths": [
+    4
+   ],
+   "cross_refs": [
+    {
+     "as_written": "→social system",
+     "target_slug": "luhmann-social-system"
+    },
+    {
+     "as_written": "→Interpenetration and Structural Coupling",
+     "target_slug": "luhmann-interpenetration-and-structural-coupling"
+    },
+    {
+     "as_written": "→differentiation",
+     "target_slug": "luhmann-differentiation"
+    },
+    {
+     "as_written": "→Differentiation of Society",
+     "target_slug": "luhmann-differentiation-of-society"
+    },
+    {
+     "as_written": "→self-description",
+     "target_slug": "luhmann-self-description"
+    },
+    {
+     "as_written": "→meaning dimensions",
+     "target_slug": "luhmann-meaning-dimensions"
+    }
+   ]
+  },
+  {
+   "slug": "luhmann-sociological-enlightenment",
+   "term_en": "Sociological Enlightenment",
+   "term_de": "Soziologische Aufklärung",
+   "pdf_pages": "226-227",
+   "printed_pages": "225-226",
+   "author": "C.B.",
+   "reading_paths": [
+    3
+   ],
+   "cross_refs": [
+    {
+     "as_written": "[→Operation/Observation]",
+     "target_slug": "luhmann-operation-observation"
+    },
+    {
+     "as_written": "→social systems",
+     "target_slug": "luhmann-social-system"
+    },
+    {
+     "as_written": "[→Differentiation of Society]",
+     "target_slug": "luhmann-differentiation-of-society"
+    },
+    {
+     "as_written": "[→Self-Reference]",
+     "target_slug": "luhmann-self-reference"
+    },
+    {
+     "as_written": "→complexity",
+     "target_slug": "luhmann-complexity"
+    },
+    {
+     "as_written": "→structure",
+     "target_slug": "luhmann-structure"
+    },
+    {
+     "as_written": "→society",
+     "target_slug": "luhmann-society"
+    },
+    {
+     "as_written": "[→Functional Analysis]",
+     "target_slug": "luhmann-functional-analysis"
+    },
+    {
+     "as_written": "→psychic systems",
+     "target_slug": "luhmann-psychic-systems"
+    }
+   ]
+  },
+  {
+   "slug": "luhmann-structure",
+   "term_en": "Structure",
+   "term_de": "Struktur",
+   "pdf_pages": "228-229",
+   "printed_pages": "227-228",
+   "author": "G.C.",
+   "reading_paths": [
+    2,
+    7
+   ],
+   "cross_refs": [
+    {
+     "as_written": "→autopoiesis",
+     "target_slug": "luhmann-autopoiesis"
+    },
+    {
+     "as_written": "→meaning-constituting systems",
+     "target_slug": "luhmann-meaning"
+    },
+    {
+     "as_written": "→Event",
+     "target_slug": "luhmann-event"
+    },
+    {
+     "as_written": "→expectations",
+     "target_slug": "luhmann-expectations"
+    }
+   ]
+  },
+  {
+   "slug": "luhmann-symbolically-generalized-media",
+   "term_en": "Symbolically Generalized Media",
+   "term_de": "Symbolisch generalisierte Kommunikationsmedien",
+   "pdf_pages": "230-235",
+   "printed_pages": "229-234",
+   "author": "C.B.",
+   "reading_paths": [
+    6
+   ],
+   "cross_refs": [
+    {
+     "as_written": "→structures",
+     "target_slug": "luhmann-structure"
+    },
+    {
+     "as_written": "[→Language]",
+     "target_slug": "luhmann-language"
+    },
+    {
+     "as_written": "[→Differentiation of Society]",
+     "target_slug": "luhmann-differentiation-of-society"
+    },
+    {
+     "as_written": "[→Medium/Form]",
+     "target_slug": "luhmann-medium-form"
+    },
+    {
+     "as_written": "→meaning",
+     "target_slug": "luhmann-meaning"
+    },
+    {
+     "as_written": "[→Dissemination Media]",
+     "target_slug": "luhmann-dissemination-media"
+    },
+    {
+     "as_written": "[→Religious System]",
+     "target_slug": "luhmann-religious-system"
+    },
+    {
+     "as_written": "[→Education System]",
+     "target_slug": "luhmann-education-system"
+    },
+    {
+     "as_written": "[→Attribution]",
+     "target_slug": "luhmann-attribution"
+    },
+    {
+     "as_written": "→double contingency",
+     "target_slug": "luhmann-double-contingency"
+    },
+    {
+     "as_written": "→code",
+     "target_slug": "luhmann-code"
+    },
+    {
+     "as_written": "→Art",
+     "target_slug": "luhmann-art-system"
+    },
+    {
+     "as_written": "→Love",
+     "target_slug": "luhmann-love"
+    },
+    {
+     "as_written": "[→Operation/Observation]",
+     "target_slug": "luhmann-operation-observation"
+    },
+    {
+     "as_written": "→programs",
+     "target_slug": "luhmann-program"
+    }
+   ]
+  },
+  {
+   "slug": "luhmann-system-environment",
+   "term_en": "System/Environment",
+   "term_de": "System/Umwelt",
+   "pdf_pages": "236-239",
+   "printed_pages": "235-237",
+   "author": "E.E.",
+   "reading_paths": [
+    2
+   ],
+   "cross_refs": [
+    {
+     "as_written": "→Operation/Observation",
+     "target_slug": "luhmann-operation-observation"
+    },
+    {
+     "as_written": "→Autopoiesis",
+     "target_slug": "luhmann-autopoiesis"
+    },
+    {
+     "as_written": "→Interpenetration and Structural Coupling",
+     "target_slug": "luhmann-interpenetration-and-structural-coupling"
+    },
+    {
+     "as_written": "→event",
+     "target_slug": "luhmann-event"
+    },
+    {
+     "as_written": "→Attribution",
+     "target_slug": "luhmann-attribution"
+    },
+    {
+     "as_written": "→Identity/Difference",
+     "target_slug": "luhmann-identity-difference"
+    },
+    {
+     "as_written": "→re-entry",
+     "target_slug": "luhmann-re-entry"
+    },
+    {
+     "as_written": "→complexity gap",
+     "target_slug": "luhmann-complexity"
+    },
+    {
+     "as_written": "→Constructivism",
+     "target_slug": "luhmann-constructivism"
+    },
+    {
+     "as_written": "→rationality",
+     "target_slug": "luhmann-rationality"
+    },
+    {
+     "as_written": "→Differentiation",
+     "target_slug": "luhmann-differentiation"
+    },
+    {
+     "as_written": "→Differentiation of Society",
+     "target_slug": "luhmann-differentiation-of-society"
+    }
+   ]
+  },
+  {
+   "slug": "luhmann-system-of-families",
+   "term_en": "System of Families",
+   "term_de": "System der Familien",
+   "pdf_pages": "240-243",
+   "printed_pages": "239-241",
+   "author": "C.B.",
+   "reading_paths": [
+    5
+   ],
+   "cross_refs": [
+    {
+     "as_written": "→Differentiation of Society",
+     "target_slug": "luhmann-differentiation-of-society"
+    },
+    {
+     "as_written": "→Inclusion/Exclusion",
+     "target_slug": "luhmann-inclusion-exclusion"
+    },
+    {
+     "as_written": "→re-entry",
+     "target_slug": "luhmann-re-entry"
+    },
+    {
+     "as_written": "→Interpenetration and Structural Coupling",
+     "target_slug": "luhmann-interpenetration-and-structural-coupling"
+    },
+    {
+     "as_written": "→Operation/Observation",
+     "target_slug": "luhmann-operation-observation"
+    },
+    {
+     "as_written": "→Love",
+     "target_slug": "luhmann-love"
+    }
+   ]
+  },
+  {
+   "slug": "luhmann-time",
+   "term_en": "Time",
+   "term_de": "Zeit",
+   "pdf_pages": "244-247",
+   "printed_pages": "243-246",
+   "author": "G.C.",
+   "reading_paths": [
+    7
+   ],
+   "cross_refs": [
+    {
+     "as_written": "→Meaning",
+     "target_slug": "luhmann-meaning"
+    },
+    {
+     "as_written": "→Autopoiesis",
+     "target_slug": "luhmann-autopoiesis"
+    },
+    {
+     "as_written": "→Operation/Observation",
+     "target_slug": "luhmann-operation-observation"
+    },
+    {
+     "as_written": "→Meaning Dimensions",
+     "target_slug": "luhmann-meaning-dimensions"
+    },
+    {
+     "as_written": "→structures",
+     "target_slug": "luhmann-structure"
+    },
+    {
+     "as_written": "→processes",
+     "target_slug": "luhmann-process"
+    },
+    {
+     "as_written": "→System/Environment",
+     "target_slug": "luhmann-system-environment"
+    },
+    {
+     "as_written": "→Differentiation of Society",
+     "target_slug": "luhmann-differentiation-of-society"
+    },
+    {
+     "as_written": "→re-entry",
+     "target_slug": "luhmann-re-entry"
+    },
+    {
+     "as_written": "→mass media",
+     "target_slug": "luhmann-mass-media"
+    }
+   ]
+  },
+  {
+   "slug": "luhmann-truth",
+   "term_en": "Truth",
+   "term_de": "Wahrheit",
+   "pdf_pages": "248-251",
+   "printed_pages": "247-249",
+   "author": "G.C.",
+   "reading_paths": [
+    6
+   ],
+   "cross_refs": [
+    {
+     "as_written": "→symbolically generalized medium",
+     "target_slug": "luhmann-symbolically-generalized-media"
+    },
+    {
+     "as_written": "[→Science]",
+     "target_slug": "luhmann-scientific-system"
+    },
+    {
+     "as_written": "→code",
+     "target_slug": "luhmann-code"
+    },
+    {
+     "as_written": "→programs",
+     "target_slug": "luhmann-program"
+    },
+    {
+     "as_written": "[→Constructivism]",
+     "target_slug": "luhmann-constructivism"
+    },
+    {
+     "as_written": "[→Functionalism]",
+     "target_slug": "luhmann-functional-analysis"
+    },
+    {
+     "as_written": "→self-reference",
+     "target_slug": "luhmann-self-reference"
+    },
+    {
+     "as_written": "[→Autopoiesis]",
+     "target_slug": "luhmann-autopoiesis"
+    },
+    {
+     "as_written": "[→Operation/Observation]",
+     "target_slug": "luhmann-operation-observation"
+    }
+   ]
+  },
+  {
+   "slug": "luhmann-values",
+   "term_en": "Values",
+   "term_de": "Werte",
+   "pdf_pages": "252-253",
+   "printed_pages": "251-252",
+   "author": "G.C.",
+   "reading_paths": [
+    6
+   ],
+   "cross_refs": [
+    {
+     "as_written": "→double contingency",
+     "target_slug": "luhmann-double-contingency"
+    },
+    {
+     "as_written": "→truth",
+     "target_slug": "luhmann-truth"
+    },
+    {
+     "as_written": "[→Symbolically Generalized Media]",
+     "target_slug": "luhmann-symbolically-generalized-media"
+    },
+    {
+     "as_written": "[→Differentiation of Society]",
+     "target_slug": "luhmann-differentiation-of-society"
+    }
+   ]
+  },
+  {
+   "slug": "luhmann-world",
+   "term_en": "World",
+   "term_de": "Welt",
+   "pdf_pages": "254-255",
+   "printed_pages": "253-254",
+   "author": "G.C.",
+   "reading_paths": [
+    1
+   ],
+   "cross_refs": [
+    {
+     "as_written": "[→Differentiation of Society]",
+     "target_slug": "luhmann-differentiation-of-society"
+    },
+    {
+     "as_written": "[→Meaning Dimension]",
+     "target_slug": "luhmann-meaning-dimensions"
+    },
+    {
+     "as_written": "[→Operation/Observation]",
+     "target_slug": "luhmann-operation-observation"
+    },
+    {
+     "as_written": "[→Paradox]",
+     "target_slug": "luhmann-paradox"
+    },
+    {
+     "as_written": "[→Re-entry]",
+     "target_slug": "luhmann-re-entry"
+    },
+    {
+     "as_written": "→symbolically generalized media",
+     "target_slug": "luhmann-symbolically-generalized-media"
+    }
+   ]
+  },
+  {
+   "slug": "luhmann-world-society",
+   "term_en": "World Society",
+   "term_de": "Weltgesellschaft",
+   "pdf_pages": "256-259",
+   "printed_pages": "255-257",
+   "author": "C.B.",
+   "reading_paths": [],
+   "cross_refs": [
+    {
+     "as_written": "→society",
+     "target_slug": "luhmann-society"
+    },
+    {
+     "as_written": "→evolution",
+     "target_slug": "luhmann-evolution"
+    },
+    {
+     "as_written": "→Differentiation of Society",
+     "target_slug": "luhmann-differentiation-of-society"
+    },
+    {
+     "as_written": "→Mass Media",
+     "target_slug": "luhmann-mass-media"
+    },
+    {
+     "as_written": "→organizations",
+     "target_slug": "luhmann-organization"
+    },
+    {
+     "as_written": "→self-description",
+     "target_slug": "luhmann-self-description"
+    },
+    {
+     "as_written": "→world",
+     "target_slug": "luhmann-world"
+    },
+    {
+     "as_written": "→political system",
+     "target_slug": "luhmann-political-system"
+    },
+    {
+     "as_written": "→Inclusion/Exclusion",
+     "target_slug": "luhmann-inclusion-exclusion"
+    },
+    {
+     "as_written": "→Time",
+     "target_slug": "luhmann-time"
+    }
+   ]
+  }
+ ],
+ "ways": [
+  {
+   "n": 1,
+   "slugs": [
+    "luhmann-meaning",
+    "luhmann-complexity",
+    "luhmann-world",
+    "luhmann-meaning-dimensions",
+    "luhmann-attribution",
+    "luhmann-negation"
+   ]
+  },
+  {
+   "n": 2,
+   "slugs": [
+    "luhmann-system-environment",
+    "luhmann-autopoiesis",
+    "luhmann-operation-observation",
+    "luhmann-self-reference",
+    "luhmann-paradox",
+    "luhmann-asymmetrization",
+    "luhmann-redundancy-variety",
+    "luhmann-structure",
+    "luhmann-process"
+   ]
+  },
+  {
+   "n": 3,
+   "slugs": [
+    "luhmann-scientific-system",
+    "luhmann-constructivism",
+    "luhmann-operation-observation",
+    "luhmann-identity-difference",
+    "luhmann-information",
+    "luhmann-re-entry",
+    "",
+    "luhmann-rationality",
+    "luhmann-sociological-enlightenment",
+    "luhmann-functional-analysis"
+   ]
+  },
+  {
+   "n": 4,
+   "slugs": [
+    "luhmann-double-contingency",
+    "luhmann-expectations",
+    "luhmann-communication",
+    "luhmann-social-system",
+    "luhmann-society",
+    "luhmann-differentiation-of-society",
+    "luhmann-semantics",
+    "luhmann-interaction",
+    "luhmann-organization",
+    "luhmann-conflict",
+    "luhmann-interpenetration-and-structural-coupling",
+    "luhmann-psychic-systems",
+    "luhmann-inclusion-exclusion"
+   ]
+  },
+  {
+   "n": 5,
+   "slugs": [
+    "luhmann-differentiation",
+    "luhmann-differentiation-of-society",
+    "luhmann-code",
+    "luhmann-program",
+    "luhmann-education-system",
+    "luhmann-art-system",
+    "luhmann-medical-system",
+    "luhmann-political-system",
+    "luhmann-legal-system",
+    "luhmann-religious-system",
+    "luhmann-system-of-families",
+    "luhmann-economic-system",
+    "luhmann-scientific-system",
+    "luhmann-risk-danger"
+   ]
+  },
+  {
+   "n": 6,
+   "slugs": [
+    "luhmann-communication",
+    "luhmann-medium-form",
+    "luhmann-code",
+    "luhmann-language",
+    "luhmann-dissemination-media",
+    "luhmann-symbolically-generalized-media",
+    "luhmann-property-money",
+    "luhmann-art-system",
+    "luhmann-love",
+    "luhmann-power",
+    "luhmann-truth",
+    "luhmann-values",
+    "luhmann-morality"
+   ]
+  },
+  {
+   "n": 7,
+   "slugs": [
+    "luhmann-meaning-dimensions",
+    "luhmann-time",
+    "luhmann-event",
+    "luhmann-structure",
+    "luhmann-process",
+    "luhmann-evolution"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+# Built page and extraction cache
+dist/
+.cache/
+
+# The book's PDF stays outside the repository (download it from the publisher)
+*.pdf
+
+__pycache__/
+.DS_Store

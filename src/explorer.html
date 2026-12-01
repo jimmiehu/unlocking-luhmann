@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<!-- The page has its own dark theme. This tag keeps Dark Reader and the Dark Reader night mode of Brave on iOS from recolouring it (1 Dec 2026). -->
+<meta name="darkreader-lock">
+<title>An explorer for the book Unlocking Luhmann</title>
+<meta name="description" content="The 65 entries of Unlocking Luhmann (Baraldi, Corsi and Esposito, 2021), unchanged, joined by the book's own cross-references.">
+<link rel="stylesheet" href="lanes-ui/lanes-ui.css">
+</head>
+<body>
+<main id="ln"></main>
+<script type="application/json" id="ln-data">
+__DATA__
+</script>
+<script src="lanes-ui/lanes-ui.js"></script>
+<script>
+/* Custom kind "book" (1 Dec 2026). A public explorer of Unlocking Luhmann (Baraldi, Corsi and
+   Esposito, 2021, CC BY-ND 4.0): the book's 65 entries and its chapter on the ways of reading,
+   with the text unchanged, joined by the book's own arrows. Built from LN.ui elements
+   (Lanes UI 1.18: ln-graph, ln-prose, ln-split).
+   build.py puts the book's text from data/explorer.json into the data block above. Edit this template, never a built page. */
+(function (LN) {
+  'use strict';
+  if (!LN || !LN.ui.graph) return;
+  var h = LN.h, ui = LN.ui;
+  var WIDE = window.matchMedia ? window.matchMedia('(min-width: 1000px)') : { matches: true, addEventListener: function () {} };
+  var NUM = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen'];
+  var AUTHORS = { 'E.E.': 'Elena Esposito', 'C.B.': 'Claudio Baraldi', 'G.C.': 'Giancarlo Corsi' };
+  var PDF = 'https://bielefeld-university-press.de/downloads/baraldi_corsi_espositio_unlocking_luhmann.pdf';
+  var DOI = 'https://doi.org/10.14361/9783839456743';
+  var LICENCE = 'https://creativecommons.org/licenses/by-nd/4.0/legalcode.en';
+  var REPO = 'https://github.com/jimmiehu/unlocking-luhmann';
+  var PUBLISHER = 'https://bielefeld-university-press.de/programm/publikationen/unlocking-luhmann';
+  /* Names for the seven ways of reading (1 Dec 2026). The book only
+     numbers the ways. Each name is drawn from the book's own paragraph about that way, and the
+     footer says that the page's labels are not part of the book. SHORT is for the tabs. */
+  var WAY_NAME = { 1: 'Meaning, from philosophy to systems theory', 2: 'The core of systems theory', 3: 'How systems observe: constructivism',
+    4: 'The classic questions of sociology, rethought', 5: 'Modern society and its function systems', 6: 'How unlikely communication becomes likely', 7: 'Time, events and evolution' };
+  var WAY_SHORT = { 1: 'Meaning', 2: 'Systems theory', 3: 'Observation', 4: 'Sociology', 5: 'Modern society', 6: 'Communication', 7: 'Time' };
+
+  /* ---------- the model, built once from the data ---------- */
+  function plain(runs) { return (runs || []).map(function (r) { return r[0]; }).join(''); }
+  function model(d) {
+    if (d._m) return d._m;
+    var idx = {}, indeg = {}, inc = {}, outs = {}, edges = [], seen = {};
+    d.items.forEach(function (x) { idx[x.k] = x; indeg[x.k] = 0; inc[x.k] = []; outs[x.k] = []; });
+    d.items.forEach(function (x) {
+      x.blocks.forEach(function (b) {
+        (b.runs || []).forEach(function (r) {
+          var t = r[2];
+          if (!t || !idx[t] || t === x.k || seen[x.k + '>' + t]) return;
+          seen[x.k + '>' + t] = 1; edges.push({ a: x.k, b: t }); indeg[t]++; inc[t].push(x.k); outs[x.k].push(t);
+        });
+      });
+      var first = x.blocks.filter(function (b) { return b.type === 'p'; })[0];
+      var txt = first ? plain(first.runs) : '';
+      var m = txt.match(/^.{20,900}?[.!?](?=\s|$)/);
+      x._first = m ? m[0] : txt;
+    });
+    var nodes = d.items.map(function (x) { return { k: x.k, t: x.t, w: indeg[x.k] }; });
+    Object.keys(inc).forEach(function (k) { inc[k].sort(function (a, b) { return idx[a].t.localeCompare(idx[b].t); }); });
+    var top = d.items.slice().sort(function (a, b) { return indeg[b.k] - indeg[a.k]; }).slice(0, 8).map(function (x) { return x.k; });
+    d._m = { idx: idx, indeg: indeg, inc: inc, outs: outs, edges: edges, nodes: nodes, top: top };
+    return d._m;
+  }
+  function pathOf(d, n) { return d.paths.filter(function (p) { return p.n === n; })[0] || null; }
+  function wayOf(d, n) { return (d.ways.ways || []).filter(function (w) { return w.n === n; })[0] || null; }
+  function seqOf(d, n) { var p = pathOf(d, n); return p ? p.seq.filter(function (k) { return !!model(d).idx[k]; }) : []; }
+  function word(n) { return NUM[n] || String(n); }
+  function Word(n) { var w = word(n); return w.charAt(0).toUpperCase() + w.slice(1); }
+
+  /* ---------- moving around ---------- */
+  function remember(k) { try { if ((location.hash || '').slice(1) !== (k || '')) history.pushState(null, '', k ? '#' + k : location.pathname + location.search); } catch (e) {} }
+  function go(A, k, fromHistory) {
+    var S = A.S, m = model(A.data);
+    if (!m.idx[k]) return;
+    if (S.sel && S.sel !== k) { S.hist = (S.hist || []).filter(function (x) { return x !== S.sel; }); S.hist.push(S.sel); if (S.hist.length > 20) S.hist.shift(); }
+    S.sel = k;
+    if (S.path && seqOf(A.data, S.path).indexOf(k) >= 0) S.pathAt = k;
+    if (!fromHistory) remember(k);
+    LN.render(false, true); toArticle(A);
+  }
+  function back(A) {
+    var S = A.S, k = (S.hist || []).pop();
+    if (!k) return;
+    S.sel = k;
+    if (S.path && seqOf(A.data, S.path).indexOf(k) >= 0) S.pathAt = k;
+    remember(k);
+    LN.render(false, true); toArticle(A);
+  }
+  function close(A, fromHistory) { A.S.sel = null; if (!fromHistory) remember(null); LN.render(false, true); }
+  function setPath(A, n) {
+    var S = A.S;
+    S.path = n; S.pathAt = null;
+    if (n) { var seq = seqOf(A.data, n); if (seq.indexOf(S.sel) < 0) { if (S.sel) { S.hist = (S.hist || []).concat([S.sel]); } S.sel = seq[0]; remember(S.sel); } S.pathAt = S.sel; }
+    LN.render(false, true); toArticle(A);
+  }
+  function stepPath(A, dir) {
+    var S = A.S; if (!S.path) return false;
+    var seq = seqOf(A.data, S.path), i = seq.indexOf(S.sel), j = i + dir;
+    if (i < 0 || j < 0 || j >= seq.length) return false;
+    go(A, seq[j]); return true;
+  }
+  function toArticle(A) {
+    if (!WIDE.matches) return;
+    var b = A.wrap.querySelector('.ln-split');
+    if (!b) return;
+    var top = b.getBoundingClientRect().top + window.scrollY - 16;
+    if (window.scrollY > top) window.scrollTo(0, top);
+  }
+
+  /* ---------- the book's text, as printed ---------- */
+  function runsTo(A, runs) {
+    var m = model(A.data);
+    return (runs || []).map(function (r) {
+      var t = r[0], f = r[1] || '', k = r[2];
+      var node = k && m.idx[k] ? h('a', { href: '#' + k, text: t, onclick: function (e) { e.preventDefault(); go(A, k); } }) : document.createTextNode(t);
+      if (f.indexOf('b') >= 0) node = h('strong', {}, node);
+      if (f.indexOf('i') >= 0) node = h('em', {}, node);
+      return node;
+    });
+  }
+  function bookText(A, x) {
+    var paras = [], works = [];
+    x.blocks.forEach(function (b) {
+      if (b.type === 'table') { if (x.table) paras.push(h('img', { src: x.table, alt: 'Table 1 as printed in the book, on page 232' })); return; }
+      if (b.type === 'works') { works.push(h('p', {}, runsTo(A, b.runs))); return; }
+      paras.push(h('p', {}, runsTo(A, b.runs)));
+    });
+    return { text: h('div', { class: 'ln-prose' }, paras), works: works.length ? h('div', { class: 'ln-prose' }, works) : null };
+  }
+  function block(label, body) { return body ? h('div', { class: 'ln-stack' }, [h('div', { class: 'ln-label', text: label }), body]) : null; }
+  function chips(A, keys) {
+    var m = model(A.data);
+    return keys.length ? h('div', { class: 'ln-row-flex' }, keys.map(function (k) { return ui.chip(m.idx[k].t, function () { go(A, k); }, 'Open ' + m.idx[k].t); })) : null;
+  }
+  function headPlain(x) { return x.head && x.head.length ? plain(x.head) : x.t; }
+  function headNode(A, x) { return x.head && x.head.length ? runsTo(A, x.head) : [x.t]; }
+  function startPage(x) { return parseInt(String(x.pg).split('-')[0], 10); }
+  function meta(x) {
+    var pg = String(x.pg), pages = pg.indexOf('-') > 0 ? 'on pages ' + pg.replace('-', ' to ') : 'on page ' + pg;
+    var who = String(x.au || '').split(',').map(function (s) { s = s.trim(); return AUTHORS[s] || AUTHORS[s + '.'] || ''; }).filter(Boolean);
+    return 'The entry is ' + pages + ' of the book' + (who.length ? ' and was written by ' + who.join(' and ') : '') + '.';
+  }
+  function credit() {
+    return h('p', { class: 'ln-label' }, ['This entry comes from ', h('em', { text: 'Unlocking Luhmann: A Keyword Introduction to Systems Theory' }), ' by Claudio Baraldi, Giancarlo Corsi and Elena Esposito, translated by Katherine Walker, © 2021 Bielefeld University Press, an imprint of transcript Verlag (',
+      h('a', { href: DOI, text: 'doi.org/10.14361/9783839456743' }), '). The book is licensed under ', h('a', { href: LICENCE, text: 'CC BY-ND 4.0' }), ', and the disclaimer of warranties in that licence applies. This page changes only the form of the text, not its words.']);
+  }
+
+  function article(A, x, inSheet) {
+    var d = A.data, S = A.S, m = model(d);
+    var pathBar = null;
+    if (S.path) {
+      var seq = seqOf(d, S.path), i = seq.indexOf(x.k), way = wayOf(d, S.path);
+      var about = way ? h('details', {}, [h('summary', { text: 'What the book says about way of reading ' + S.path }), wayText(A, S.path)]) : null;
+      if (i >= 0) {
+        pathBar = h('div', { class: 'ln-stack' }, [
+          h('div', { class: 'ln-label', text: 'This entry is concept ' + (i + 1) + ' of ' + seq.length + ' in way of reading ' + S.path + '.' }),
+          about,
+          h('div', { class: 'ln-btns' }, [
+            i > 0 ? ui.btn('Back to ' + m.idx[seq[i - 1]].t + ', the previous concept', function () { go(A, seq[i - 1]); }, 'ghost') : null,
+            i < seq.length - 1 ? ui.btn('On to ' + m.idx[seq[i + 1]].t + ', the next concept', function () { go(A, seq[i + 1]); }, 'ghost') : null,
+            ui.btn('Leave the way of reading', function () { setPath(A, null); }, 'quiet')])]);
+      } else {
+        var at = S.pathAt && seq.indexOf(S.pathAt) >= 0 ? S.pathAt : seq[0], j = seq.indexOf(at);
+        pathBar = h('div', { class: 'ln-stack' }, [
+          h('div', { class: 'ln-label', text: 'This entry is not part of way of reading ' + S.path + '.' }),
+          h('div', { class: 'ln-btns' }, [
+            ui.btn('Return to ' + m.idx[at].t + ', concept ' + (j + 1) + ' of ' + seq.length + ' in way of reading ' + S.path, function () { go(A, at); }, 'ghost'),
+            ui.btn('Leave the way of reading', function () { setPath(A, null); }, 'quiet')])]);
+      }
+    }
+    var prev = (S.hist || []).length ? m.idx[S.hist[S.hist.length - 1]] : null;
+    var nav = h('div', { class: 'ln-btns' }, [
+      prev ? ui.btn('Back to ' + prev.t, function () { back(A); }, 'ghost') : null,
+      inSheet ? null : ui.btn('Close this entry and show where to start', function () { close(A); }, 'quiet')]);
+    var bt = bookText(A, x);
+    var body = [
+      h('div', { class: 'ln-label', text: meta(x) }),
+      pathBar,
+      nav.childNodes.length ? nav : null,
+      bt.text,
+      block('Further reading by Luhmann, as listed in the book', bt.works),
+      block('Entries that point to this concept', chips(A, m.inc[x.k])),
+      h('div', { class: 'ln-btns' }, [h('a', { href: PDF + '#page=' + (startPage(x) + 1), text: 'Open this entry in the book’s PDF, page ' + startPage(x) })]),
+      credit()
+    ];
+    var stack = h('div', { class: 'ln-stack l' }, body);
+    return inSheet ? [stack] : [h('section', { class: 'ln-sec' }, [h('div', { class: 'ln-sh' }, [h('h2', {}, headNode(A, x))]), stack])];
+  }
+
+  function wayText(A, n) {
+    var d = A.data, way = wayOf(d, n), p = pathOf(d, n), m = model(d);
+    if (!way) return null;
+    var notes = [];
+    (p && p.map || []).forEach(function (pair) {
+      var printed = pair[0], k = pair[1];
+      if (!k) notes.push('The book has no entry for “' + printed + '”, so the path skips it.');
+      else if (m.idx[k] && m.idx[k].t.toLowerCase() !== printed.toLowerCase()) notes.push('For “' + printed + '”, this page opens the entry ' + m.idx[k].t + '.');
+    });
+    return h('div', { class: 'ln-stack' }, [
+      h('div', { class: 'ln-prose' }, [h('p', {}, runsTo(A, way.text)), h('ul', {}, way.terms.map(function (t) { return h('li', { text: t }); }))]),
+      notes.length ? h('p', { class: 'ln-label', text: notes.join(' ') }) : null]);
+  }
+
+  /* The footer as a dark band (Lanes UI 1.20, 1 Dec 2026). It carries every item that
+     Section 3(a) of the licence asks for: the authors and the translator, the copyright notice,
+     the licence with a link, the disclaimer, a link to the book, and the changes made. */
+  function sourceSection() {
+    return ui.footband({
+      cols: [
+        [h('p', { class: 'name', text: 'Unlocking Luhmann explorer' }),
+          h('p', {}, ['This page was made by ', h('a', { href: 'https://simonhoeher.com', text: 'Simon Höher' }), '. The page is not connected with the authors or the publisher, and they have not endorsed it.']),
+          h('p', {}, ['The code of this page is open source under the MIT licence and is available ', h('a', { href: REPO, text: 'on GitHub' }), '.'])],
+        [h('h2', { text: 'About the book' }),
+          h('p', { text: 'This page shows the text of the book. For more about the book, its authors and the print edition, go to the publisher’s page.' }),
+          h('p', { class: 'book-link' }, h('a', { href: PUBLISHER, text: 'Unlocking Luhmann at Bielefeld University Press' })),
+          h('p', { class: 'gap' }, h('a', { href: PDF, text: 'Download the full book as a free PDF' })),
+          h('div', { class: 'gap' }, ui.kv([
+            ['Authors', 'Claudio Baraldi, Giancarlo Corsi and Elena Esposito'],
+            ['Title', h('em', { text: 'Unlocking Luhmann: A Keyword Introduction to Systems Theory' })],
+            ['Translation', 'Katherine Walker'],
+            ['Publisher', 'Bielefeld University Press, an imprint of transcript Verlag'],
+            ['Year', '2021'],
+            ['Print ISBN', '978-3-8376-5674-9'],
+            ['PDF ISBN', '978-3-8394-5674-3'],
+            ['DOI', h('a', { href: DOI, text: '10.14361/9783839456743' })]]))],
+        [h('h2', { text: 'Licence' }),
+          h('p', { text: '© 2021 Bielefeld University Press, an imprint of transcript Verlag.' }),
+          h('p', {}, ['The book is licensed under ', h('a', { href: LICENCE, text: 'CC BY-ND 4.0' }), '. The disclaimer of warranties in that licence applies.']),
+          h('p', { text: 'The 65 entries and the chapter on the ways of reading appear here without changes to the words. Only the form was changed for the web, as the list below explains.' })]],
+      more: { t: 'How this page differs from the printed book', body: [
+        h('p', { text: 'The layout was changed for the web, as Section 2(a)(4) of the licence allows. Line breaks and page headers were removed, and words split at the end of a line were joined. The book’s arrows were turned into links, except the arrow to “persons” in the entry Identity/Difference, because the book has no entry with that name. Table 1 is shown as an image of the printed page. The chapter on the ways of reading is shown in parts, next to the path it describes.' }),
+        h('p', { text: 'The network, the search, the paths and all labels around the book’s text were made for this page and are not part of the book. When you point at a concept in the network, the page shows the first sentence of its entry. The foreword, the preface, the introduction and the list of Luhmann’s works are not part of this page.' })] }
+    });
+  }
+
+  function intro(A) {
+    var d = A.data, m = model(d);
+    return [h('div', { class: 'ln-stack l' }, [
+      ui.sec({ title: 'Where to start' }, ui.prose('Each entry on this page is the book’s own text, without changes. Inside an entry, an arrow (→) marks a reference to another entry. Each arrow in an entry is a link to the entry it names.\n\nThe book also offers seven ways of reading. On this page, each way of reading is a path that opens its concepts in the order the book lists them.')),
+      ui.region({ t: 'The seven ways of reading', list: true, items: (d.ways.ways || []).map(function (w) {
+        var seq = seqOf(d, w.n);
+        return ui.entry({ t: WAY_NAME[w.n], s: 'Way ' + w.n + ': ' + word(seq.length) + ' concepts, starting with ' + m.idx[seq[0]].t, onclick: function () { setPath(A, w.n); }, label: 'Start way of reading ' + w.n + ', ' + WAY_NAME[w.n] });
+      }) }),
+      d.ways.intro && d.ways.intro.length ? h('details', {}, [h('summary', { text: 'What the book says about the ways of reading' }), h('div', { class: 'ln-prose' }, d.ways.intro.map(function (p) { return h('p', {}, runsTo(A, p)); }))]) : null,
+      block('The eight concepts that the largest number of other entries point to', chips(A, m.top))
+    ])];
+  }
+
+  /* ---------- finding a concept ---------- */
+  function matches(A, q) {
+    q = (q || '').trim().toLowerCase();
+    if (!q) return [];
+    var items = A.data.items.filter(function (x) { return x.t.toLowerCase().indexOf(q) >= 0 || x.de.toLowerCase().indexOf(q) >= 0; });
+    items.sort(function (a, b) { var sa = a.t.toLowerCase().indexOf(q) === 0 ? 0 : 1, sb = b.t.toLowerCase().indexOf(q) === 0 ? 0 : 1; return sa - sb || a.t.localeCompare(b.t); });
+    return items.slice(0, 8).map(function (x) { return x.k; });
+  }
+  function finder(A) {
+    var res = h('div', { class: 'ln-row-flex', 'aria-live': 'polite' });
+    function show() {
+      var ks = matches(A, A.S.q);
+      if (A.graphEl && A.graphEl.lnMark) A.graphEl.lnMark(ks);
+      LN.fill(res, A.S.q && A.S.q.trim() ? (ks.length ? ks.map(function (k) { return ui.chip(model(A.data).idx[k].t, function () { A.S.q = ''; go(A, k); }); }) : h('span', { class: 'ln-label', text: 'No concept name contains “' + A.S.q.trim() + '”.' })) : null);
+    }
+    var line = ui.line({ value: A.S.q || '', ph: 'Find a concept by its English or German name', label: 'Find a concept', oninput: function (e) { A.S.q = e.target.value; show(); } });
+    line.querySelector('input').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { var ks = matches(A, A.S.q); if (ks.length) { A.S.q = ''; go(A, ks[0]); } }
+    });
+    setTimeout(show, 0);
+    return h('div', { class: 'ln-stack' }, [line, res]);
+  }
+  /* Tabs from 1000 px, a dropdown below (1 Dec 2026): eight tabs do not fit on a phone.
+     On a wide screen the tabs sit above both columns, so they fit on one row. If they still wrap
+     (for example with a large default font), the page shows the dropdown there as well. */
+  function tabsWrap(tb) {
+    var t = tb ? tb.querySelectorAll('.ln-tab') : [];
+    return t.length > 1 && t[t.length - 1].offsetTop > t[0].offsetTop + 2;
+  }
+  function pathTabs(A) {
+    var d = A.data, S = A.S, on = S.path ? 'p' + S.path : 'all';
+    var pick = function (k) { setPath(A, k === 'all' ? null : +k.slice(1)); };
+    var choose = WIDE.matches && !A.noTabs
+      ? ui.tabs({ label: 'All links or one way of reading', on: on, onPick: pick,
+          tabs: [{ k: 'all', t: 'All links' }].concat(d.paths.map(function (q) { return { k: 'p' + q.n, t: WAY_SHORT[q.n] || 'Way ' + q.n }; })) })
+      : ui.select({ label: 'All links or one way of reading', value: on, onPick: pick,
+          options: [{ k: 'all', t: 'All links' }].concat(d.paths.map(function (q) { return { k: 'p' + q.n, t: q.n + '. ' + (WAY_NAME[q.n] || 'Way ' + q.n) }; })) });
+    return h('div', { class: 'ln-stack' }, [
+      h('div', { class: 'ln-label', text: 'Show all links, or one of the book’s seven ways of reading.' }),
+      choose,
+      S.path ? h('div', { class: 'ln-label', text: WAY_NAME[S.path] + ' is way of reading ' + S.path + '. It opens ' + word(seqOf(d, S.path).length) + ' concepts in the order the book lists them.' }) : null]);
+  }
+
+  /* ---------- the page ---------- */
+  function render(A) {
+    var d = A.data, S = A.S, m = model(d), wide = WIDE.matches;
+    var it = S.sel ? m.idx[S.sel] : null;
+    var g = ui.graph({
+      key: 'unlocking-luhmann', nodes: m.nodes, edges: m.edges, sel: S.sel, seq: S.path ? seqOf(d, S.path) : null,
+      onPick: function (k) { go(A, k); }, tip: function (k) { return m.idx[k]._first; },
+      h: wide ? 'min(820px, max(440px, calc(100vh - 230px)))' : 'min(640px, max(360px, 60vh))', hubs: 14,
+      label: 'The network of the book’s 65 entries. Choose a concept to read its entry.',
+      words: { zoomIn: 'Zoom in', zoomOut: 'Zoom out', fit: 'Show the whole network' },
+      legend: S.path ? [{ k: 'seq', t: 'The numbers and arrows show the order of the way of reading' }, { k: 'size', t: 'A bigger dot means more entries point to the concept' }]
+        : S.sel ? [{ k: 'out', t: 'A solid line with an arrow leads from the open entry to each concept its text points to' }, { k: 'in', t: 'A dashed line leads to the open entry from each concept whose entry points to it' }, { k: 'size', t: 'A bigger dot means more entries point to the concept' }]
+        : [{ k: 'size', t: 'A bigger dot means more entries point to the concept' }]
+    });
+    A.graphEl = g;
+    var left = wide ? [finder(A), g] : [finder(A), pathTabs(A), g];
+    var headEl = ui.head({
+      mast: ui.mast([]),
+      title: d.name,
+      lead: ui.lead(['The book ', { n: 'Unlocking Luhmann: A Keyword Introduction to Systems Theory', href: PUBLISHER }, ' by Claudio Baraldi, Giancarlo Corsi and Elena Esposito has ', { n: d.items.length + ' entries' }, '. Inside an entry, an arrow (→) marks a reference to another entry. On this page, each arrow is a link, and the network shows all ', { n: m.edges.length + ' references' }, ' between the entries.'])
+    });
+    if (wide) return [headEl, pathTabs(A), ui.split(left, it ? article(A, it) : intro(A)), sourceSection()];
+    return [headEl].concat(left).concat(intro(A)).concat([sourceSection()]);
+  }
+
+  /* Links to other sites open in a new tab (1 Dec 2026). Links inside the page stay in the tab. */
+  function isOutside(a) { return /^https?:/.test(a.href) && a.host !== location.host; }
+  function markOutside(root) {
+    Array.prototype.forEach.call(root.querySelectorAll('a[href]'), function (a) { if (isOutside(a)) { a.target = '_blank'; a.rel = 'noopener'; } });
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href]') : null;
+    if (a && isOutside(a)) { a.target = '_blank'; a.rel = 'noopener'; }
+  }, true);
+
+  LN.kinds.book = {
+    fresh: function () { return { sel: null, path: null, pathAt: null, hist: [], q: '' }; },
+    render: render,
+    after: function (A) {
+      var it = A.S.sel ? model(A.data).idx[A.S.sel] : null;
+      if (WIDE.matches || !it) LN.sheet(null);
+      else LN.sheet({ key: 'c:' + it.k, t: headPlain(it), body: article(A, it, true), close: 'Close', onClose: function () { close(A); } });
+      markOutside(document);
+      if (WIDE.matches && !A.noTabs && tabsWrap(A.wrap.querySelector('.ln-tabs'))) { A.noTabs = true; LN.render(false, true); }
+    },
+    keys: function (A, e) {
+      if (e.key === 'ArrowRight') return stepPath(A, 1);
+      if (e.key === 'ArrowLeft') return stepPath(A, -1);
+      if (e.key === '/') { var i = A.wrap.querySelector('.ln-line input'); if (i) { i.focus(); return true; } }
+      if (e.key === 'Escape' && A.S.sel && WIDE.matches) { close(A); return true; }
+      return false;
+    }
+  };
+  if (WIDE.addEventListener) WIDE.addEventListener('change', function () { if (LN.page) { LN.page.noTabs = false; LN.render(false, true); } });
+  var resizeT = null;
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeT);
+    resizeT = setTimeout(function () { var A = LN.page; if (A && A.noTabs && WIDE.matches) { A.noTabs = false; LN.render(false, true); } }, 250);
+  });
+  window.addEventListener('popstate', function () {
+    var A = LN.page; if (!A || A.data.kind !== 'book') return;
+    var k = decodeURIComponent((location.hash || '').slice(1));
+    if (k && model(A.data).idx[k]) { if (A.S.sel !== k) go(A, k, true); } else if (A.S.sel) close(A, true);
+  });
+  document.addEventListener('DOMContentLoaded', function () {
+    setTimeout(function () {
+      var A = LN.page, k = decodeURIComponent((location.hash || '').slice(1));
+      if (A && A.data.kind === 'book' && k && model(A.data).idx[k] && A.S.sel !== k) go(A, k, true);
+    }, 50);
+  });
+
+  /* ---------- self-test: open with ?selftest=1 ---------- */
+  function report(lines) { var el = document.getElementById('selftest') || document.body.appendChild(h('pre', { id: 'selftest' })); el.textContent = lines.join('\n'); }
+  function selftest() {
+    var A = LN.page, d = A.data, m = model(d), out = [], ok = function (n, c, x) { out.push((c ? 'PASS ' : 'FAIL ') + n + (x ? ' · ' + x : '')); };
+    ok('page mounted as kind book', !!A && d.kind === 'book');
+    A.S.sel = null; A.S.path = null; A.S.q = ''; LN.render(false, true);
+    ok('65 entries in the data', d.items.length === 65, String(d.items.length));
+    ok('65 nodes drawn', A.root.querySelectorAll('.ln-graph .n').length === 65);
+    ok('links from the book’s arrows', m.edges.length > 450, m.edges.length + ' links');
+    ok('seven ways of reading with their text', (d.ways.ways || []).length === 7 && d.ways.ways.every(function (w) { return w.text.length > 0 && w.terms.length > 0; }));
+    var wide = WIDE.matches, opened = 0, arrows = 0;
+    d.items.forEach(function (x) {
+      A.S.sel = x.k; LN.render(false, true);
+      var where = wide ? A.wrap.querySelector('.ln-split > .b') : document.querySelector('.ln-sheet');
+      var first = plain((x.blocks.filter(function (b) { return b.type === 'p'; })[0] || {}).runs).slice(0, 40);
+      if (where && where.innerText.indexOf(first) >= 0) opened++;
+      if (where) arrows += where.querySelectorAll('.ln-prose a[href^="#luhmann-"]').length;
+    });
+    ok('every entry opens with its first sentence', opened === 65, opened + ' of 65, ' + (wide ? 'side by side' : 'in the sheet'));
+    ok('the book’s arrows are links', arrows > 480, arrows + ' arrow links');
+    A.S.sel = 'luhmann-symbolically-generalized-media'; LN.render(false, true);
+    ok('Table 1 shows as an image', !!(wide ? A.wrap : document).querySelector('.ln-prose img'));
+    A.S.sel = null; A.S.path = null; LN.render(false, true); LN.sheet(null);
+    ok('the footer band is on the page', !!A.wrap.querySelector('.ln-footband'));
+    ok('the book name in the lead is a link', !!A.wrap.querySelector('.ln-lead .ln-v a[href*="bielefeld-university-press"]'));
+    ok('the footer links to the code on GitHub', !!A.wrap.querySelector('.ln-footband a[href="' + REPO + '"]'));
+    var fb = A.wrap.querySelector('.ln-footband');
+    ok('the footer points to the publisher’s page with the book’s data', !!fb && !!fb.querySelector('a[href="' + PUBLISHER + '"]') && fb.textContent.indexOf('978-3-8376-5674-9') >= 0 && fb.textContent.indexOf('978-3-8394-5674-3') >= 0 && !!fb.querySelector('a[href="' + PDF + '"]'));
+    var outs = Array.prototype.filter.call(document.querySelectorAll('a[href]'), isOutside);
+    ok('links to other sites open in a new tab', outs.length >= 5 && outs.every(function (a) { return a.target === '_blank' && /noopener/.test(a.rel); }), outs.length + ' links');
+    ok('the page asks Dark Reader and Brave night mode to stay off', !!document.querySelector('meta[name="darkreader-lock"]'));
+    if (wide && !A.noTabs) {
+      var tb = A.wrap.querySelector('.ln-tabs');
+      ok('tabs show the ways by name', !!tb && tb.querySelectorAll('.ln-tab').length === 8 && tb.textContent.indexOf('Systems theory') >= 0);
+      ok('the tabs fit on one row above both columns', !!tb && !tabsWrap(tb) && !tb.closest('.ln-split'));
+    } else {
+      var dd = A.wrap.querySelector('.ln-select select');
+      ok(wide ? 'a dropdown replaces the tabs, because the tabs do not fit on one row' : 'a dropdown replaces the tabs below 1000 px', !!dd && dd.options.length === 8 && !A.wrap.querySelector('.ln-tabs'));
+      if (dd) { dd.value = 'p3'; dd.dispatchEvent(new Event('change')); ok('the dropdown starts a way of reading', A.S.path === 3); }
+    }
+    d.paths.forEach(function (p) {
+      A.S.sel = null; A.S.path = null; LN.render(false, true);
+      setPath(A, p.n);
+      var seq = seqOf(d, p.n), steps = 0;
+      while (stepPath(A, 1)) steps++;
+      ok('way ' + p.n + ' can be walked to its end', steps === seq.length - 1 && A.S.sel === seq[seq.length - 1]);
+    });
+    A.S.path = null; A.S.sel = null; LN.render(false, true);
+    var start = A.root.innerText;
+    ok('the source and licence notice is on the start view', start.indexOf('CC BY-ND 4.0') >= 0 && start.indexOf('Bielefeld University Press') >= 0 && start.indexOf('without changes') >= 0);
+    ok('no em dash or semicolon in the page’s own words on the start view', !/[—;]/.test(start));
+    A.S.q = ''; A.S.sel = null; A.S.path = null; A.S.hist = []; LN.render(false, true); LN.sheet(null);
+    out.push(out.some(function (l) { return l.indexOf('FAIL') === 0; }) ? 'RESULT: FAIL' : 'RESULT: PASS');
+    report(out);
+  }
+  var Q = new URLSearchParams(location.search);
+  if (Q.has('selftest') || window.__SELFTEST === true) document.addEventListener('DOMContentLoaded', function () { setTimeout(selftest, 700); });
+})(window.LN);
+</script>
+</body>
+</html>
